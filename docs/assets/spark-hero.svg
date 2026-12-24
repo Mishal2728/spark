@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-label="Spark: Try products, give feedback. Community-driven product discovery, early testing, and structured validation platform.">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#d5d5ca" opacity="0.65"/>
+    </pattern>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8f8f5"/>
+      <stop offset="55%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f3fc"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#191a17" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .title { font: 800 54px/1.05 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #191a17; letter-spacing: -1.5px; }
+      .sub { font: 500 20px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #53544f; }
+      .badge { font: 700 13px/1 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #293dc5; letter-spacing: 0.6px; }
+      .cardTitle { font: 700 15px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #191a17; }
+      .cardMeta { font: 500 12.5px/1.3 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #53544f; }
+      .pill { font: 700 11.5px/1 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #191a17; }
+      .spin { transform-box: fill-box; transform-origin: center; animation: spinSlow 24s linear infinite; }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulseRing 3.2s ease-in-out infinite; }
+      .float1 { animation: bobA 5.2s ease-in-out infinite; }
+      .float2 { animation: bobB 6.1s ease-in-out infinite; }
+      .float3 { animation: bobA 5.8s ease-in-out -1.8s infinite; }
+      .float4 { animation: bobB 6.6s ease-in-out -2.4s infinite; }
+      .barGrow1 { transform-box: fill-box; transform-origin: left center; animation: grow1 4.4s ease-in-out infinite; }
+      .barGrow2 { transform-box: fill-box; transform-origin: left center; animation: grow2 4.4s ease-in-out infinite; }
+      .sparkDot { animation: twinkle 2.8s ease-in-out infinite; }
+      .sparkDot2 { animation: twinkle 3.6s ease-in-out -1.2s infinite; }
+      .sparkDot3 { animation: twinkle 4.1s ease-in-out -2.1s infinite; }
+      @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes pulseRing { 0%, 100% { transform: scale(1); opacity: 0.24; } 50% { transform: scale(1.22); opacity: 0.05; } }
+      @keyframes bobA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+      @keyframes bobB { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(7px); } }
+      @keyframes grow1 { 0%, 100% { transform: scaleX(0.76); } 50% { transform: scaleX(1); } }
+      @keyframes grow2 { 0%, 100% { transform: scaleX(0.62); } 50% { transform: scaleX(0.96); } }
+      @keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .spin, .pulse, .float1, .float2, .float3, .float4, .barGrow1, .barGrow2, .sparkDot, .sparkDot2, .sparkDot3 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Background Frame -->
+  <rect x="2" y="2" width="1196" height="386" rx="26" fill="url(#bgGrad)" stroke="#d5d5ca" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="386" rx="26" fill="url(#dots)"/>
+
+  <!-- Decorative Accent Shapes -->
+  <circle cx="1095" cy="70" r="110" fill="#ffdf55" opacity="0.20"/>
+  <circle cx="770" cy="340" r="95" fill="#caf1da" opacity="0.32"/>
+  <circle cx="965" cy="300" r="65" fill="#ffc6de" opacity="0.30"/>
+
+  <!-- Twinkling Sparkles -->
+  <circle class="sparkDot" cx="670" cy="64" r="5" fill="#293dc5"/>
+  <circle class="sparkDot2" cx="1128" cy="212" r="4.5" fill="#293dc5"/>
+  <circle class="sparkDot3" cx="645" cy="326" r="6" fill="#ffdf55"/>
+
+  <!-- Left Column: Brand Mark + Headline -->
+  <g transform="translate(64, 58)">
+    <!-- Logo Ring + Starburst -->
+    <circle class="pulse" cx="32" cy="32" r="34" fill="#293dc5"/>
+    <rect x="0" y="0" width="64" height="64" rx="18" fill="#293dc5"/>
+    <g class="spin" transform="translate(5, 5) scale(0.5)">
+      <path fill="#ffffff" d="M54,24 L60,46 L79,33 L66,53 L84,61 L62,63 L58,84 L50,65 L28,77 L41,58 L24,51 L48,47 Z"/>
+    </g>
+
+    <!-- Brand Pill -->
+    <rect x="82" y="16" width="166" height="32" rx="16" fill="#e8ecff" stroke="#c3ccf7" stroke-width="1"/>
+    <text x="98" y="37" class="badge">SPARK PLATFORM</text>
+
+    <!-- Main Headline -->
+    <text x="0" y="128" class="title">Try products.</text>
+    <text x="0" y="188" class="title" fill="#293dc5" style="fill:#293dc5;">Give feedback.</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="232" class="sub">Discover useful products early, test what makers build,</text>
+    <text x="0" y="260" class="sub">and turn honest feedback into better products.</text>
+
+    <!-- Mini Tag Chips -->
+    <g transform="translate(0, 286)">
+      <rect x="0" y="0" width="114" height="28" rx="14" fill="#caf1da"/>
+      <text x="15" y="18" class="pill">Early Testing</text>
+      <rect x="124" y="0" width="128" height="28" rx="14" fill="#ffdf55"/>
+      <text x="140" y="18" class="pill">Honest Metrics</text>
+      <rect x="262" y="0" width="152" height="28" rx="14" fill="#ffc6de"/>
+      <text x="278" y="18" class="pill">Problem Solving</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Animated Product Feedback Cards -->
+  <!-- Connecting Flow Path -->
+  <path d="M 795 142 C 845 142, 845 202, 895 202" fill="none" stroke="#293dc5" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.55">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 960 156 C 960 185, 840 245, 840 264" fill="none" stroke="#191a17" stroke-width="2" stroke-dasharray="5 6" opacity="0.28">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="2.1s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Card 1: Testing Request -->
+  <g class="float1" filter="url(#cardShadow)">
+    <rect x="688" y="54" width="230" height="114" rx="16" fill="#ffffff" stroke="#d5d5ca" stroke-width="1.5"/>
+    <rect x="706" y="72" width="76" height="22" rx="11" fill="#ffdf55"/>
+    <text x="719" y="87" class="pill">BETA TEST</text>
+    <text x="706" y="118" class="cardTitle">Shared Grocery List</text>
+    <text x="706" y="138" class="cardMeta">Can you add an item with</text>
+    <text x="706" y="154" class="cardMeta">one hand on mobile?</text>
+  </g>
+
+  <!-- Card 2: Structured Validation -->
+  <g class="float2" filter="url(#cardShadow)">
+    <rect x="938" y="38" width="212" height="122" rx="16" fill="#ffffff" stroke="#d5d5ca" stroke-width="1.5"/>
+    <rect x="956" y="56" width="90" height="22" rx="11" fill="#caf1da"/>
+    <text x="969" y="71" class="pill">FEEDBACK</text>
+    <text x="956" y="102" class="cardTitle">Usefulness: 4.6 / 5</text>
+    <text x="956" y="121" class="cardMeta">Clarity</text>
+    <rect x="1010" y="112" width="120" height="8" rx="4" fill="#ecece6"/>
+    <rect class="barGrow1" x="1010" y="112" width="102" height="8" rx="4" fill="#293dc5"/>
+    <text x="956" y="143" class="cardMeta">Regular</text>
+    <rect x="1010" y="134" width="120" height="8" rx="4" fill="#ecece6"/>
+    <rect class="barGrow2" x="1010" y="134" width="90" height="8" rx="4" fill="#1b8755"/>
+  </g>
+
+  <!-- Card 3: Community Problem -->
+  <g class="float3" filter="url(#cardShadow)">
+    <rect x="676" y="218" width="234" height="122" rx="16" fill="#ffffff" stroke="#d5d5ca" stroke-width="1.5"/>
+    <rect x="694" y="236" width="106" height="22" rx="11" fill="#ffc6de"/>
+    <text x="706" y="251" class="pill">PROBLEM POST</text>
+    <text x="694" y="282" class="cardTitle">Hard to find real testers</text>
+    <text x="694" y="302" class="cardMeta">I have this problem (18)</text>
+    <rect x="694" y="313" width="136" height="10" rx="5" fill="#e8ecff"/>
+    <rect x="694" y="313" width="94" height="10" rx="5" fill="#293dc5"/>
+  </g>
+
+  <!-- Card 4: Direct Inquiry / Suggestion Status -->
+  <g class="float4" filter="url(#cardShadow)">
+    <rect x="928" y="206" width="222" height="126" rx="16" fill="#191a17"/>
+    <rect x="946" y="224" width="104" height="22" rx="11" fill="#293dc5"/>
+    <text x="960" y="239" style="font:700 11px system-ui, sans-serif; fill:#ffffff;">IN PROGRESS</text>
+    <text x="946" y="272" style="font:700 15px system-ui, sans-serif; fill:#faf9ef;">One-tap quick add</text>
+    <text x="946" y="294" style="font:500 12.5px system-ui, sans-serif; fill:#c4c4bc;">Voted by 24 testers ·</text>
+    <text x="946" y="312" style="font:500 12.5px system-ui, sans-serif; fill:#caf1da;">Creator replied with update</text>
+  </g>
+</svg>

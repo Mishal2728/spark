@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="How Spark works: 1. Makers publish products with testing requests, 2. Users try products, 3. Structured feedback and voting, 4. Honest stats and updates loop back to makers.">
+  <defs>
+    <style>
+      .heading { font: 800 18px system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #191a17; }
+      .stepNum { font: 800 13px system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #ffffff; }
+      .stepTitle { font: 700 16px system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #191a17; }
+      .stepDesc { font: 500 13px/1.35 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #53544f; }
+      .loopLabel { font: 700 12px system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #293dc5; }
+      .glow1 { animation: stepGlow 8s ease-in-out infinite; }
+      .glow2 { animation: stepGlow 8s ease-in-out -6s infinite; }
+      .glow3 { animation: stepGlow 8s ease-in-out -4s infinite; }
+      .glow4 { animation: stepGlow 8s ease-in-out -2s infinite; }
+      @keyframes stepGlow {
+        0%, 24%, 100% { stroke: #d5d5ca; stroke-width: 1.5; }
+        8%, 18% { stroke: #293dc5; stroke-width: 2.8; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .glow1, .glow2, .glow3, .glow4 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="236" rx="22" fill="#f8f8f5" stroke="#d5d5ca" stroke-width="1.5"/>
+  <text x="36" y="38" class="heading">How Spark Works — From Idea to Validated Product</text>
+
+  <!-- Connector Line -->
+  <line x1="170" y1="114" x2="1030" y2="114" stroke="#d5d5ca" stroke-width="3" stroke-linecap="round"/>
+  <line x1="170" y1="114" x2="1030" y2="114" stroke="#293dc5" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" opacity="0.65">
+    <animate attributeName="stroke-dashoffset" from="44" to="0" dur="1.8s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Return Loop -->
+  <path d="M 1030 176 C 1030 212, 170 212, 170 176" fill="none" stroke="#293dc5" stroke-width="2" stroke-dasharray="6 6" opacity="0.6">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="2.2s" repeatCount="indefinite"/>
+  </path>
+  <rect x="444" y="191" width="312" height="24" rx="12" fill="#e8ecff" stroke="#c3ccf7" stroke-width="1"/>
+  <text x="600" y="207" text-anchor="middle" class="loopLabel">Community Problems &amp; Updates Fuel Next Build</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(36, 56)">
+    <rect class="glow1" x="0" y="0" width="256" height="118" rx="16" fill="#ffffff" stroke="#d5d5ca" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="14" fill="#293dc5"/>
+    <text x="28" y="33" text-anchor="middle" class="stepNum">1</text>
+    <rect x="182" y="16" width="58" height="22" rx="11" fill="#ffdf55"/>
+    <text x="211" y="31" text-anchor="middle" style="font:700 10.5px system-ui,sans-serif;fill:#191a17;">STUDIO</text>
+    <text x="18" y="66" class="stepTitle">Publish &amp; Ask</text>
+    <text x="18" y="88" class="stepDesc">Add your product, stage, media,</text>
+    <text x="18" y="104" class="stepDesc">and a clear testing request.</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(328, 56)">
+    <rect class="glow2" x="0" y="0" width="256" height="118" rx="16" fill="#ffffff" stroke="#d5d5ca" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="14" fill="#293dc5"/>
+    <text x="28" y="33" text-anchor="middle" class="stepNum">2</text>
+    <rect x="174" y="16" width="66" height="22" rx="11" fill="#caf1da"/>
+    <text x="207" y="31" text-anchor="middle" style="font:700 10.5px system-ui,sans-serif;fill:#191a17;">TESTERS</text>
+    <text x="18" y="66" class="stepTitle">Discover &amp; Try</text>
+    <text x="18" y="88" class="stepDesc">Real users browse 12 categories,</text>
+    <text x="18" y="104" class="stepDesc">save, follow, and try your build.</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(620, 56)">
+    <rect class="glow3" x="0" y="0" width="256" height="118" rx="16" fill="#ffffff" stroke="#d5d5ca" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="14" fill="#293dc5"/>
+    <text x="28" y="33" text-anchor="middle" class="stepNum">3</text>
+    <rect x="166" y="16" width="74" height="22" rx="11" fill="#ffc6de"/>
+    <text x="203" y="31" text-anchor="middle" style="font:700 10.5px system-ui,sans-serif;fill:#191a17;">FEEDBACK</text>
+    <text x="18" y="66" class="stepTitle">Structured Input</text>
+    <text x="18" y="88" class="stepDesc">2-step ratings, public reflections,</text>
+    <text x="18" y="104" class="stepDesc">feature votes &amp; bug reports.</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(912, 56)">
+    <rect class="glow4" x="0" y="0" width="252" height="118" rx="16" fill="#ffffff" stroke="#d5d5ca" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="14" fill="#293dc5"/>
+    <text x="28" y="33" text-anchor="middle" class="stepNum">4</text>
+    <rect x="172" y="16" width="64" height="22" rx="11" fill="#e8ecff"/>
+    <text x="204" y="31" text-anchor="middle" style="font:700 10.5px system-ui,sans-serif;fill:#293dc5;">RESULTS</text>
+    <text x="18" y="66" class="stepTitle">Measure &amp; Ship</text>
+    <text x="18" y="88" class="stepDesc">Honest response counts, updates,</text>
+    <text x="18" y="104" class="stepDesc">and direct partner inquiries.</text>
+  </g>
+
+  <!-- Traveling Pulse Dot -->
+  <circle r="7" fill="#293dc5" stroke="#ffffff" stroke-width="2.5">
+    <animateMotion dur="8s" repeatCount="indefinite" path="M 164 114 L 1038 114"/>
+  </circle>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="Spark Dual-Mode Account and Hybrid Architecture: one account switches between My Activity and Creator Studio, powered by Firebase Auth, Cloud Firestore, Django 5.2, SQLite, and REST API v1.">
+  <defs>
+    <style>
+      .h { font: 800 18px system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #191a17; }
+      .t { font: 700 16px system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #191a17; }
+      .m { font: 500 13px system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #53544f; }
+      .pillTxt { font: 700 11.5px system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #191a17; }
+      .switchThumb { animation: slideMode 5.2s ease-in-out infinite; }
+      .syncDot { animation: syncPulse 2.4s ease-in-out infinite; }
+      @keyframes slideMode {
+        0%, 38% { transform: translateX(0px); }
+        50%, 88% { transform: translateX(62px); }
+        100% { transform: translateX(0px); }
+      }
+      @keyframes syncPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .switchThumb, .syncDot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="1196" height="266" rx="22" fill="#ffffff" stroke="#d5d5ca" stroke-width="1.5"/>
+  <text x="36" y="38" class="h">One Account · Two Modes · Clean Hybrid Architecture</text>
+
+  <!-- Left Card: My Activity -->
+  <rect x="36" y="60" width="380" height="122" rx="16" fill="#caf1da" fill-opacity="0.45" stroke="#9fd8b5" stroke-width="1.5"/>
+  <text x="58" y="92" class="t">My Activity (Public Member)</text>
+  <text x="58" y="118" class="m">• Browse, search, save &amp; follow products</text>
+  <text x="58" y="140" class="m">• Submit 2-step feedback, reviews &amp; votes</text>
+  <text x="58" y="162" class="m">• Post problems &amp; message creators privately</text>
+
+  <!-- Center Switch -->
+  <g transform="translate(476, 86)">
+    <text x="124" y="0" text-anchor="middle" style="font:700 12px system-ui,sans-serif;fill:#293dc5;letter-spacing:0.6px;">INSTANT MODE SWITCH</text>
+    <rect x="62" y="16" width="124" height="44" rx="22" fill="#e8ecff" stroke="#c3ccf7" stroke-width="1.5"/>
+    <rect class="switchThumb" x="68" y="22" width="50" height="32" rx="16" fill="#293dc5"/>
+    <circle class="syncDot" cx="124" cy="82" r="4" fill="#293dc5"/>
+    <text x="124" y="102" text-anchor="middle" class="m">Same login, zero duplicate accounts</text>
+  </g>
+
+  <!-- Right Card: Creator Studio -->
+  <rect x="784" y="60" width="380" height="122" rx="16" fill="#ffdf55" fill-opacity="0.35" stroke="#e4c640" stroke-width="1.5"/>
+  <text x="806" y="92" class="t">Creator Studio (My Products)</text>
+  <text x="806" y="118" class="m">• Drafts, publishing, logos, covers &amp; updates</text>
+  <text x="806" y="140" class="m">• Real analytics &amp; exact response counts</text>
+  <text x="806" y="162" class="m">• Suggestion statuses &amp; collaboration inquiries</text>
+
+  <!-- Architecture Strip -->
+  <rect x="36" y="200" width="1128" height="48" rx="12" fill="#f5f5f3" stroke="#d5d5ca" stroke-width="1"/>
+  <g transform="translate(56, 212)">
+    <rect x="0" y="0" width="194" height="24" rx="12" fill="#ffffff" stroke="#d5d5ca"/>
+    <text x="97" y="16" text-anchor="middle" class="pillTxt">Firebase Email/Password</text>
+
+    <rect x="210" y="0" width="218" height="24" rx="12" fill="#ffffff" stroke="#d5d5ca"/>
+    <text x="319" y="16" text-anchor="middle" class="pillTxt">Firestore Profile Settings</text>
+
+    <rect x="444" y="0" width="216" height="24" rx="12" fill="#293dc5"/>
+    <text x="552" y="16" text-anchor="middle" style="font:700 11.5px system-ui,sans-serif;fill:#ffffff;">Django 5.2 + SQLite Core</text>
+
+    <rect x="676" y="0" width="184" height="24" rx="12" fill="#ffffff" stroke="#d5d5ca"/>
+    <text x="768" y="16" text-anchor="middle" class="pillTxt">REST API (/api/v1/)</text>
+
+    <rect x="876" y="0" width="210" height="24" rx="12" fill="#ffc6de"/>
+    <text x="981" y="16" text-anchor="middle" class="pillTxt">Safety · Moderation · Audit</text>
+  </g>
+</svg>
