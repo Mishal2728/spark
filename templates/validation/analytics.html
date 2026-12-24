@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Product stats for {{ product.name }}{% endblock %}
+{% block content %}
+<section class="stack product-report">
+  <div class="page-heading">
+    <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+    <h1><span>Product stats</span>{% include "page_art.html" with art="chart" only %}</h1>
+
+  </div>
+
+  <dl class="report-highlights">
+    <div><dt>Product views</dt><dd>{{ metrics.views }}</dd></div>
+    <div><dt>People who tried it</dt><dd>{{ metrics.testers }}</dd></div>
+    <div><dt>Feedback responses</dt><dd>{{ metrics.feedback_count }}</dd></div>
+  </dl>
+  <section class="list-row" aria-labelledby="discovery-metrics">
+    <h2 id="discovery-metrics">Views and followers</h2>
+    <dl>
+      <dt>Product views</dt><dd>{{ metrics.views }}</dd>
+      <dt>Unique visitors (when available)</dt><dd>{{ metrics.unique_visitors }}</dd>
+      <dt>Likes</dt><dd>{{ metrics.likes }}</dd>
+      <dt>Saves</dt><dd>{{ metrics.saves }}</dd>
+      <dt>Followers</dt><dd>{{ metrics.followers }}</dd>
+    </dl>
+  </section>
+  <section class="list-row" aria-labelledby="participation-metrics">
+    <h2 id="participation-metrics">Interest and testing</h2>
+    <dl>
+      <dt>Interested users</dt><dd>{{ metrics.interested }}</dd>
+      <dt>People who report trying the product</dt><dd>{{ metrics.testers }}</dd>
+      <dt>Would use a completed version</dt><dd>{{ metrics.completed_interest_yes }} of {{ metrics.completed_interest_responses }} responses</dd>
+      {% if product.open_to_purchase or metrics.purchase_responses %}
+        <dt>Would consider buying</dt><dd>{{ metrics.purchase_interest }} of {{ metrics.purchase_responses }} responses</dd>
+      {% endif %}
+    </dl>
+  </section>
+  <section class="list-row" aria-labelledby="response-metrics">
+    <h2 id="response-metrics">Structured responses</h2>
+    <dl>
+      <dt>Feedback responses</dt><dd>{{ metrics.feedback_count }}</dd>
+      <dt>Average usefulness</dt><dd>{% if metrics.usefulness_count %}{{ metrics.usefulness_average|floatformat:1 }}/5 from {{ metrics.usefulness_count }} response{{ metrics.usefulness_count|pluralize }}{% else %}No ratings yet{% endif %}</dd>
+      <dt>Average ease of understanding</dt><dd>{% if metrics.clarity_count %}{{ metrics.clarity_average|floatformat:1 }}/5 from {{ metrics.clarity_count }} response{{ metrics.clarity_count|pluralize }}{% else %}No ratings yet{% endif %}</dd>
+      <dt>Average satisfaction</dt><dd>{% if metrics.satisfaction_count %}{{ metrics.satisfaction_average|floatformat:1 }}/5 from {{ metrics.satisfaction_count }} response{{ metrics.satisfaction_count|pluralize }}{% else %}No ratings yet{% endif %}</dd>
+      <dt>Says it solves a real problem</dt><dd>{{ metrics.solves_problem_yes }} of {{ metrics.solves_problem_responses }} responses</dd>
+      <dt>Would use it regularly</dt><dd>{{ metrics.regular_use_yes }} of {{ metrics.regular_use_responses }} responses</dd>
+      <dt>Would recommend it</dt><dd>{{ metrics.recommend_yes }} of {{ metrics.recommend_responses }} responses</dd>
+    </dl>
+    {% if product.state == "published" and not product.is_hidden %}<p><a href="{{ product.get_absolute_url }}?tab=feedback#community">Read feedback</a></p>{% endif %}
+  </section>
+  <section class="list-row" aria-labelledby="contribution-metrics">
+    <h2 id="contribution-metrics">Community contributions</h2>
+    <dl>
+      <dt>Reviews</dt><dd>{{ metrics.review_count }}</dd>
+      <dt>Suggestions</dt><dd>{{ metrics.suggestion_count }}</dd>
+      <dt>Feature requests</dt><dd>{{ metrics.feature_request_count }}</dd>
+    </dl>
+    {% if product.state == "published" and not product.is_hidden %}<p><a href="{{ product.get_absolute_url }}?tab=suggestions#community">Review suggestions</a></p>{% endif %}
+  </section>
+</section>
+{% endblock %}

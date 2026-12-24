@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ member.profile.name }} · Spark{% endblock %}
+{% block content %}
+<header class="page-heading profile-header workspace">
+  <div class="profile-avatar" aria-hidden="true">{{ member.profile.name|first }}</div>
+  <div class="identity"><h1>{{ member.profile.name }}</h1><p>@{{ member.username }}{% if member.profile.is_creator %} <span class="role-label">Creator</span>{% endif %}</p></div>
+  <div class="actions">
+    {% if user == member %}<a class="button secondary" href="{% url 'settings' %}">Edit profile</a>
+    {% else %}
+      {% if not interactions_blocked %}
+        {% if member.profile.is_creator %}
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'follow_creator' member.username %}">{% csrf_token %}<button class="button{% if follows %} secondary{% endif %}" name="intent" value="{% if follows %}remove{% else %}add{% endif %}">{% if follows %}Unfollow creator{% else %}Follow creator{% endif %}</button></form>
+          {% else %}<a class="button" href="{% url 'login' %}?next={{ request.path|urlencode }}">Sign in to follow</a>{% endif %}
+        {% endif %}
+        <a class="button secondary" href="{% url 'community:contact' member.username %}">Send a message</a>
+      {% endif %}
+    {% endif %}
+  </div>
+</header>
+{% if member.profile.bio %}<p class="prose">{{ member.profile.bio|linebreaksbr }}</p>{% endif %}
+<div class="split profile-sections">
+  <section><h2>Published products</h2>
+  {% for product in products %}{% include "products/row.html" with item=product %}
+  {% empty %}<p class="empty">No products published yet.</p>{% endfor %}</section>
+  <section><h2>Community problems</h2>
+  {% for item in problems %}<article class="list-row"><div><h3><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h3><p>{{ item.description|truncatechars:130 }}</p></div></article>
+  {% empty %}<p class="empty">No public problems posted yet.</p>{% endfor %}</section>
+</div>
+{% if user.is_authenticated and user != member %}
+<div class="actions quiet-actions">
+  <a href="{% url 'report' 'user' member.pk %}?next={{ request.path|urlencode }}">Report user</a>
+  <form method="post" action="{% url 'block_user' member.username %}">{% csrf_token %}<button class="button tertiary" name="intent" value="{% if blocked_by_viewer %}remove{% else %}add{% endif %}">{% if blocked_by_viewer %}Unblock user{% else %}Block user{% endif %}</button></form>
+</div>
+{% endif %}
+{% endblock %}

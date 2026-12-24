@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ title|default:"Account settings" }} · Spark{% endblock %}
+{% block content %}
+<header class="page-heading"><h1><span>{{ title|default:"Account settings" }}</span>{% include "page_art.html" with art="control" only %}</h1>{% if subtext %}<p>{{ subtext }}</p>{% endif %}</header>
+<div class="rail-layout preferences">
+  {% include "accounts/settings_nav.html" %}
+  <form class="panel stack form-fields" method="post">{% csrf_token %}
+    {% if username_form %}<h2>Public profile</h2>{{ username_form.as_div }}{% endif %}
+    {% if form.old_password %}<p>Changing your password signs you out on all other devices.</p>{% endif %}
+    {{ form.as_div }}
+    {% if form.appearance %}<p class="meta">Preview your theme here. Save to use it across Spark.</p>{% endif %}
+    <button type="submit" class="button{% if destructive %} danger{% endif %}">{{ action|default:"Save profile" }}</button>
+  </form>
+</div>
+{% endblock %}

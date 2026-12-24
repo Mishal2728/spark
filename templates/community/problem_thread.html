@@ -1,0 +1,19 @@
+<article class="stack list-row community-thread" id="comment-{{ comment.pk }}">
+  <div>
+    <p class="meta"><a href="{% url 'profile' comment.author.username %}">{{ comment.author.username }}</a> · <time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:"M j, Y, g:i a" }}</time></p>
+    {{ comment.body|linebreaks }}
+    <div class="actions">
+      {% if comment.allow_reply and can_interact %}<a href="{% url 'community:problem_reply' problem.pk comment.pk %}">Reply</a>{% endif %}
+      {% if request.user.is_authenticated and request.user != comment.author %}
+        <a href="{% url 'report' 'problem-comment' comment.pk %}">Report</a>
+      {% endif %}
+    </div>
+    {% if comment.thread_replies %}
+      <div class="stack community-replies">
+        {% for reply in comment.thread_replies %}
+          {% include 'community/problem_thread.html' with comment=reply %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</article>

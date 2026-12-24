@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'social.css' %}">{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Administration</a> › Report queue</div>{% endblock %}
+{% block content %}
+<div id="content-main" class="report-layout">
+  <section class="module">
+    <h2>Platform totals</h2>
+    <table><tbody>
+    {% for label, total in stats.items %}<tr><th scope="row">{{ label }}</th><td>{{ total }}</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+  <section class="module">
+    <h2>Reports</h2>
+    <nav aria-label="Report status">{% for value, label in statuses %}<a {% if status == value %}aria-current="page"{% endif %} href="?status={{ value }}">{{ label }}</a>{% endfor %}</nav>
+    <div class="report-list" role="region" aria-label="Report queue" tabindex="0"><table>
+      <thead><tr><th scope="col">Content</th><th scope="col">Reason</th><th scope="col">Reporter</th><th scope="col">Received</th></tr></thead>
+      <tbody>{% for report in page %}
+        <tr><th scope="row"><a href="{% url 'admin:accounts_report_change' report.pk %}">{{ report.get_kind_display }} #{{ report.object_id }}</a></th><td>{{ report.get_reason_display }}</td><td>{{ report.reporter|default:"Deleted account" }}</td><td>{{ report.created_at|date:"M j, Y" }}</td></tr>
+      {% empty %}<tr><td colspan="4">No {{ status }} reports.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% if page.has_other_pages %}<p>
+    {% if page.has_previous %}<a href="?status={{ status }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+    Page {{ page.number }} of {{ page.paginator.num_pages }}
+    {% if page.has_next %}<a href="?status={{ status }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+  </p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Saved and following · Spark{% endblock %}
+{% block content %}
+<section class="shelf">
+<header class="page-heading"><h1><span>Saved and following</span>{% include "page_art.html" with art="library" only %}</h1><p>{% if tab == 'creators' %}You follow {{ page.paginator.count }} creator{{ page.paginator.count|pluralize }}.{% elif tab == 'following' %}You follow {{ page.paginator.count }} product{{ page.paginator.count|pluralize }}.{% else %}{{ page.paginator.count }} product{{ page.paginator.count|pluralize }} saved for later.{% endif %}</p></header>
+<nav class="tabs" aria-label="Library">
+  <a href="{% url 'library' %}" {% if tab == 'saved' %}aria-current="page"{% endif %}>Saved products</a>
+  <a href="?tab=following" {% if tab == 'following' %}aria-current="page"{% endif %}>Followed products</a>
+  <a href="?tab=creators" {% if tab == 'creators' %}aria-current="page"{% endif %}>Followed creators</a>
+</nav>
+{% for item in page %}
+  {% if tab == 'creators' %}
+  <article class="list-row shelf-person"><div class="account-initial" aria-hidden="true">{{ item.creator.profile.name|first }}</div><div><h2><a href="{% url 'profile' item.creator.username %}">{{ item.creator.profile.name }}</a></h2><p>{{ item.creator.profile.bio|truncatechars:150 }}</p></div></article>
+  {% else %}{% include "products/row.html" with item=item %}{% endif %}
+{% empty %}
+  <p class="empty">
+    {% if tab == 'creators' %}Follow a creator from their profile to find them here.{% elif tab == 'following' %}Follow a product to keep track of it here.{% else %}Save a product to revisit it here.{% endif %}
+    <a href="{% url 'products:discover' %}">Browse products</a>.
+  </p>
+{% endfor %}
+{% if page.has_other_pages %}
+<nav class="actions pagination" aria-label="Library pages">
+  {% if page.has_previous %}<a href="?tab={{ tab }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?tab={{ tab }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+</nav>
+{% endif %}
+</section>
+{% endblock %}

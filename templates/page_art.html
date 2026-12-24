@@ -1,0 +1,49 @@
+<svg class="page-art" data-art="{{ art }}" aria-hidden="true" viewBox="0 0 112 92" fill="none" stroke="#171812" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+  <g class="prop">
+  {% if art == "compass" %}
+    <circle cx="52" cy="47" r="37" fill="#98adff"/>
+    <circle cx="52" cy="47" r="30" fill="white"/>
+    <path class="needle" d="M29 66 45 39 75 28 59 55Z" fill="#ffa6c8"/>
+    <circle cx="52" cy="47" r="5" fill="#171812"/>
+  {% elif art == "folder" or art == "library" %}
+    <path d="M11 72V19Q11 12 18 12H43L53 23H88V72Z" fill="#ffda38"/>
+    <g class="insert"><rect x="27" y="17" rx="4" width="55" height="47" fill="white" transform="rotate(7 52 47)"/><path d="m39 26 26 3m-27 4 15 2"/></g>
+    <path d="M11 72 23 40H100L87 78H17Q10 78 11 72Z" fill="{% if art == 'library' %}#ffacd2{% else %}#a5efd0{% endif %}"/>
+    <path d="M46 51v6m12-6v6m-11 6q5 6 10 0"/>
+  {% elif art == "chat" or art == "reply" %}
+    <path fill="#ffacd2" d="M12 39Q12 10 53 10T94 39Q94 64 64 67L65 83 44 67Q12 64 12 39Z"/>
+    <g fill="#171812"><circle class="dot" cx="34" cy="40" r="3"/><circle class="dot" cx="53" cy="40" r="3"/><circle class="dot" cx="72" cy="40" r="3"/></g>
+  {% elif art == "mail" or art == "send" %}
+    <rect x="12" y="25" width="85" height="53" rx="6" fill="#a5efd0"/>
+    <path class="flap" d="M13 28 54 58 96 28Z" fill="white"/>
+    <path d="m15 75 26-25m53 25L68 50"/>
+    <path class="stamp" d="M54 65 40 52C32 41 46 35 54 45 62 35 76 41 68 52Z" fill="#ff9bc9"/>
+  {% elif art == "bell" %}
+    <circle cx="53" cy="68" r="12" fill="#ffa6c8"/>
+    <path fill="#ffda38" d="M15 67Q28 53 28 37Q28 18 46 15C46 3 60 3 60 15Q78 18 78 37Q78 53 91 67Z"/>
+    <path d="M44 37v6m16-6v6m-12 7q4 4 8 0"/>
+  {% elif art == "chart" or art == "activity" %}
+    <rect class="bar" x="12" y="53" width="21" height="26" rx="4" fill="#a5efd0"/>
+    <rect class="bar" x="42" y="32" width="21" height="47" rx="4" fill="#ffacd2"/>
+    <rect class="bar" x="72" y="12" width="21" height="67" rx="4" fill="#ffda38"/>
+    <path d="M15 36 48 12m-15 0h15v14"/>
+  {% elif art == "control" %}
+    <rect x="12" y="12" width="83" height="68" rx="16" fill="#a5efd0"/>
+    <path d="M26 34h55M26 58h55"/>
+    <circle class="slider" cx="40" cy="34" r="10" fill="#fff"/>
+    <circle class="slider" cx="67" cy="58" r="10" fill="#ffda38"/>
+  {% elif art == "pencil" or art == "studio" %}
+    <path class="scribble" d="M11 78Q42 60 49 72T90 73"/>
+    <g class="pen">
+      <path fill="#ffda38" d="M28 43 73 7Q82 0 95 19L47 61 19 70Z"/>
+      <path fill="white" d="M28 43 47 61 19 70Z"/><path fill="#171812" d="M23 58 31 66 19 70Z"/>
+      <path fill="#ffa6c8" d="m63 15 12-9q10-7 20 13l-10 9Z"/>
+      <path d="m47 43 24-20"/>
+    </g>
+  {% else %}
+    <path d="M54 5 64 24 87 14 82 36 103 48 80 57 84 80 62 71 50 88 41 69 18 77 24 54 5 41 28 34 26 12 44 23Z" fill="{% if art == 'feedback' %}#a5efd0{% else %}#ffda38{% endif %}"/>
+    <g class="face"><path stroke-width="5" d="M43 39v7m18-7v7"/><path d="M43 54q9 10 18 0"/></g>
+  {% endif %}
+  </g>
+  <path class="rays" d="m91 10 6-6m1 14 10-2m-8 10 6 3" stroke="var(--ink)"/>
+</svg>

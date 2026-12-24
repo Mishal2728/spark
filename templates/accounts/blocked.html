@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Blocked accounts · Spark{% endblock %}
+{% block content %}
+<header class="page-heading"><h1><span>Blocked accounts</span>{% include "page_art.html" with art="control" only %}</h1><p>Manage people you’ve blocked from messaging you.</p></header>
+<div class="rail-layout preferences">
+  {% include "accounts/settings_nav.html" %}
+  <section>
+    {% for item in blocks %}
+      <div class="list-row"><strong>{{ item.blocked.profile.name }}</strong>
+      <form method="post" action="{% url 'block_user' item.blocked.username %}">{% csrf_token %}<button class="button secondary" name="intent" value="remove">Unblock</button></form></div>
+    {% empty %}<p class="empty">You haven’t blocked anyone.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

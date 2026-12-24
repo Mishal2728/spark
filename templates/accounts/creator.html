@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}My products · Spark{% endblock %}
+{% block content %}
+<header class="page-heading section-head workspace creator">
+  <div><h1><span>My products</span>{% include "page_art.html" with art="studio" only %}</h1><p>Manage drafts and read feedback.</p></div>
+  <a class="button" href="{% url 'products:create' %}">Add a product</a>
+</header>
+<div class="rail-layout">
+  <nav class="rail-links personal-nav" aria-label="My products">
+    <a href="{% url 'products:manage' %}">Manage products</a>
+    <a href="{% url 'products:manage' %}?state=archived">Archived products</a>
+    <a href="#feedback">Feedback and reviews</a>
+    <a href="#inquiries">Business requests</a>
+    <a href="{% url 'community:inbox' %}">Messages</a>
+    <a href="{% url 'community:notifications' %}">Notifications</a>
+  </nav>
+  <div class="stack wide-gap personal-feed">
+    <section>
+      <h2>Published products</h2>
+      {% for product in published %}
+        <article class="list-row ledger-entry">
+          <div><h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3><p class="meta">{% if product.is_hidden %}Hidden by moderation / {% endif %}{{ product.get_status_display }}</p></div>
+          <dl class="ledger-totals">
+            <div><dt>Views</dt><dd>{{ product.view_total }}</dd></div>
+            <div><dt>Interested</dt><dd>{{ product.interest_total }}</dd></div>
+          </dl>
+          <div class="actions"><a href="{% url 'validation:analytics' product.pk %}">Product stats</a><a href="{% url 'products:edit' product.slug %}">Edit</a></div>
+        </article>
+      {% empty %}<p class="empty">Once you publish, you’ll see views and interest for each product here.</p>{% endfor %}
+    </section>
+    <section>
+      <h2>Draft products</h2>
+      {% for product in drafts %}
+        <article class="list-row"><h3>{{ product.name }}</h3><a href="{% url 'products:edit' product.slug %}">Continue editing</a></article>
+      {% empty %}<p class="empty"><a href="{% url 'products:create' %}">Start a draft</a> and come back to finish it later.</p>{% endfor %}
+    </section>
+    <section id="feedback">
+      <h2>Feedback and reviews</h2>
+      {% for item in feedback_items %}
+        <article class="list-row"><div><h3><a href="{% url 'validation:feedback_thread' item.pk %}">{{ item.product.name }}</a></h3><p>{{ item.body|default:"Structured feedback"|truncatechars:160 }}</p></div><span class="meta">{{ item.created_at|date:"M j" }}</span></article>
+      {% endfor %}
+      {% for item in contributions %}
+        <article class="list-row"><div><h3><a href="{% url 'validation:thread' item.pk %}">{{ item.title }}</a></h3><p class="meta">{{ item.product.name }} / {{ item.get_kind_display }}</p></div><span class="meta">{{ item.created_at|date:"M j" }}</span></article>
+      {% endfor %}
+      {% if not feedback_items and not contributions %}<p class="empty">Replies, reviews and feature requests will appear as people try your products.</p>{% endif %}
+    </section>
+    <section id="inquiries">
+      <h2>Business requests</h2>
+      {% for item in inquiries %}<article class="list-row"><a href="{{ item.get_absolute_url }}">{{ item.subject }}</a><span class="meta">{{ item.last_message_at|date:"M j" }}</span></article>
+      {% empty %}<p class="empty">No business requests yet.</p>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

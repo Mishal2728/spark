@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{% if reply_to %}Write a reply{% else %}Write a comment{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow stack compose">
+  <header class="page-heading">
+    <a href="{{ problem.get_absolute_url }}#discussion">{{ problem.title }}</a>
+    <h1><span>{% if reply_to %}Write a reply{% else %}Write a comment{% endif %}</span>{% include "page_art.html" with art="reply" only %}</h1>
+  </header>
+  {% if reply_to %}
+  <blockquote class="callout">
+    <p class="meta">Replying to {{ reply_to.author.username }}</p>
+    {{ reply_to.body|linebreaks }}
+  </blockquote>
+  {% endif %}
+  <form method="post" class="panel stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="button" type="submit">{% if reply_to %}Post reply{% else %}Post comment{% endif %}</button>
+  </form>
+</div>
+{% endblock %}

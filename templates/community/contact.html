@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Contact {{ recipient.username }}{% endblock %}
+{% block content %}
+<div class="narrow stack compose">
+  <header class="page-heading">
+    {% if product %}<a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+    {% else %}<a href="{% url 'profile' recipient.username %}">{{ recipient.username }}'s profile</a>{% endif %}
+    <h1><span>Contact {{ recipient.username }}</span>{% include "page_art.html" with art="send" only %}</h1>
+    {% if product %}<p>{{ kind_label }} about {{ product.name }}</p>{% endif %}
+  </header>
+  <form method="post" class="panel stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="button" type="submit">Send message</button>
+  </form>
+</div>
+{% endblock %}

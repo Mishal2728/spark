@@ -1,0 +1,5 @@
+<form class="staff-theme" method="post" action="{% url 'set_theme' %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <button name="appearance" value="{% if spark_appearance == 'dark' %}light{% else %}dark{% endif %}">{% if spark_appearance == 'dark' %}White theme{% else %}Black theme{% endif %}</button>
+</form>

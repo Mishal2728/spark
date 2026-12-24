@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Problems{% endblock %}
+{% block content %}
+<header class="page-heading section-head problem-banner">
+  <div>
+    <h1><span>Community problems</span>{% include "page_art.html" with art="chat" only %}</h1>
+    <p>Share a problem or suggest a solution.</p>
+  </div>
+  <a class="button" href="{% url 'community:problem_create' %}">Post a problem</a>
+</header>
+
+<div class="problem-feed">
+    <form class="problem-toolbar" method="get" action="{% url 'community:problems' %}" role="search">
+      <div>
+        <label for="problem-search">Search problems</label>
+        <input id="problem-search" type="search" name="q" value="{{ search }}" maxlength="120">
+      </div>
+      <div>
+        <label for="problem-sort">Sort by</label>
+        <select name="sort" id="problem-sort">
+          <option value="latest" {% if sort == "latest" %}selected{% endif %}>Latest</option>
+          <option value="support" {% if sort == "support" %}selected{% endif %}>Most supported</option>
+          <option value="shared" {% if sort == "shared" %}selected{% endif %}>Most people affected</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="button" type="submit">Search problems</button>
+        {% if search or sort != 'latest' %}
+        <a href="{% url 'community:problems' %}">Clear</a>
+        {% endif %}
+      </div>
+    </form>
+
+  <section aria-label="Problem listings">
+    {% for problem in page %}
+      <article class="list-row need-row">
+        <div>
+          <h2><a href="{{ problem.get_absolute_url }}">{{ problem.title }}</a></h2>
+          <p>{{ problem.description|truncatewords:35 }}</p>
+          <p class="meta">Posted by <a href="{% url 'profile' problem.owner.username %}">{{ problem.owner.username }}</a> on {{ problem.created_at|date:"M j, Y" }}</p>
+        </div>
+        {% if problem.support_count or problem.same_count %}
+        <p class="need-count">{{ problem.support_count }} {{ problem.support_count|pluralize:'supporter,supporters' }}<br>{{ problem.same_count }} share this problem</p>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="empty">
+        {% if search %}
+          <h2>No problems found</h2>
+          <p>Try another search or <a href="{% url 'community:problems' %}">browse all problems</a>.</p>
+        {% else %}
+          <h2>What slowed you down today?</h2>
+          <details class="sample-need"><summary>Read an example</summary>
+            <blockquote>“I keep buying groceries my flatmate already bought. We text each other in the shop, but half the time nobody sees the message.”</blockquote>
+            <p>A useful post explains what went wrong, who it affects and what you do today.</p>
+          </details>
+          <p><a href="{% url 'community:problem_create' %}">Post a problem</a> you want help solving.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+    {% include 'community/pagination.html' %}
+  </section>
+</div>
+{% endblock %}

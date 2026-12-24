@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}{{ problem.title }}{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <a href="{% url 'community:problems' %}">Problems</a>
+  <h1><span>{{ problem.title }}</span>{% include "page_art.html" with art="reply" only %}</h1>
+  <p class="meta">Posted by <a href="{% url 'profile' problem.owner.username %}">{{ problem.owner.username }}</a> on {{ problem.created_at|date:"M j, Y" }}</p>
+</header>
+
+<nav class="actions need-jumps" aria-label="On this page">
+  <a href="#solutions">Solutions ({{ proposal_page.paginator.count }})</a>
+  <a href="#discussion">Discussion ({{ thread_page.paginator.count }} thread{{ thread_page.paginator.count|pluralize }})</a>
+</nav>
+<div class="split need-layout">
+  <section class="stack" aria-label="Problem statement">
+    <div>
+      <h2>What happens today</h2>
+      {{ problem.description|linebreaks }}
+    </div>
+    {% if problem.why %}<div><h2>Why it matters</h2>{{ problem.why|linebreaks }}</div>{% endif %}
+    {% if problem.affected_people %}<div><h2>Who experiences it</h2>{{ problem.affected_people|linebreaks }}</div>{% endif %}
+    {% if problem.limitations %}<div><h2>What people have tried</h2>{{ problem.limitations|linebreaks }}</div>{% endif %}
+    {% if problem.expected_features %}<div><h2>What a solution should do</h2>{{ problem.expected_features|linebreaks }}</div>{% endif %}
+    {% if problem.desired_outcome %}<div><h2>Desired outcome</h2>{{ problem.desired_outcome|linebreaks }}</div>{% endif %}
+  </section>
+
+  <aside class="stack response-note" aria-label="Community response">
+    <div>
+      <h2>Do you share this problem?</h2>
+      <p>Show creators where a solution could help.</p>
+    </div>
+    {% if can_interact %}
+      {% for reaction in reactions %}
+        {% if reaction.kind != 'solving' or creator %}
+          <form method="post" action="{% url 'community:problem_react' problem.pk reaction.kind %}">
+            {% csrf_token %}
+            <button class="button secondary" type="submit" aria-pressed="{{ reaction.active|yesno:'true,false' }}">{{ reaction.label }} ({{ reaction.count }})</button>
+          </form>
+        {% else %}
+          <p class="meta">{{ reaction.count }} creator{{ reaction.count|pluralize }} interested in building a solution</p>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <p>Community actions are unavailable for this problem.</p>
+    {% endif %}
+    <div class="actions">
+      {% if request.user == problem.owner %}
+        <a href="{% url 'community:problem_edit' problem.pk %}">Edit problem</a>
+      {% elif request.user.is_authenticated %}
+        <a href="{% url 'report' 'problem' problem.pk %}">Report problem</a>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+
+<section class="stack need-section" id="solutions" aria-labelledby="solution-heading">
+  <header class="actions">
+    <div>
+      <h2 id="solution-heading">Solutions and progress</h2>
+      <p>See what creators are working on or propose a way forward.</p>
+    </div>
+    {% if can_interact %}
+      <a class="button" href="{% url 'community:proposal_create' problem.pk %}">{% if creator %}Share a solution or update{% else %}Suggest a solution{% endif %}</a>
+    {% endif %}
+  </header>
+  {% for proposal in proposal_page %}
+    <article class="list-row" id="proposal-{{ proposal.pk }}">
+      <div>
+        <p class="meta">{{ proposal.get_kind_display }} by <a href="{% url 'profile' proposal.creator.username %}">{{ proposal.creator.username }}</a> on {{ proposal.created_at|date:"M j, Y" }}</p>
+        <h3>{{ proposal.title }}</h3>
+        {{ proposal.body|linebreaks }}
+        {% if proposal.visible_product %}
+          <a class="button secondary" href="{{ proposal.visible_product.get_absolute_url }}">{% if proposal.kind == 'invitation' %}Try{% else %}View{% endif %} {{ proposal.visible_product.name }}</a>
+        {% endif %}
+        {% if request.user.is_authenticated and request.user != proposal.creator %}
+          <a href="{% url 'report' 'proposal' proposal.pk %}">Report</a>
+        {% endif %}
+      </div>
+    </article>
+  {% empty %}
+    <p class="empty">No one has shared a solution yet.</p>
+  {% endfor %}
+  {% if proposal_page.paginator.num_pages > 1 %}
+    <nav class="pagination actions" aria-label="Solution pages">
+      {% if proposal_page.has_previous %}<a href="{% querystring proposals=proposal_page.previous_page_number %}#solutions">Previous</a>{% endif %}
+      <span class="meta">Page {{ proposal_page.number }} of {{ proposal_page.paginator.num_pages }}</span>
+      {% if proposal_page.has_next %}<a href="{% querystring proposals=proposal_page.next_page_number %}#solutions">Next</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+
+<section class="stack need-section" id="discussion" aria-labelledby="discussion-heading">
+  <header class="actions">
+    <h2 id="discussion-heading">Discussion</h2>
+    {% if can_interact %}<a class="button secondary" href="{% url 'community:problem_discuss' problem.pk %}">Write a comment</a>{% endif %}
+  </header>
+  {% if request.GET.thread %}
+    <a href="{{ problem.get_absolute_url }}#discussion">Show all discussion</a>
+  {% endif %}
+  {% for comment in thread_page %}
+    {% include 'community/problem_thread.html' %}
+  {% empty %}
+    <p class="empty">No comments yet. What else should creators know about this problem?</p>
+  {% endfor %}
+  {% if thread_page.paginator.num_pages > 1 %}
+    <nav class="pagination actions" aria-label="Discussion pages">
+      {% if thread_page.has_previous %}<a href="{% querystring discussion=thread_page.previous_page_number %}#discussion">Previous</a>{% endif %}
+      <span class="meta">Page {{ thread_page.number }} of {{ thread_page.paginator.num_pages }}</span>
+      {% if thread_page.has_next %}<a href="{% querystring discussion=thread_page.next_page_number %}#discussion">Next</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+<article class="list-row product-row">
+  <a class="product-thumbnail" href="{{ item.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+    {% with image=item.brand_media %}
+      {% if image %}<img src="{{ image.get_absolute_url }}" alt="" loading="lazy" width="48" height="48">
+      {% else %}<span>{{ item.name|slice:":1"|upper }}</span>{% endif %}
+    {% endwith %}
+  </a>
+  <div class="product-row-main">
+    <h3><a href="{{ item.get_absolute_url }}">{{ item.name }}</a></h3>
+    {% if item.feedback_request and item.seeking_testers or item.feedback_request and item.seeking_feedback %}
+      <p class="row-request">{{ item.feedback_request|truncatechars:145 }}</p>
+    {% elif item.summary %}<p>{{ item.summary }}</p>{% endif %}
+    <div class="meta product-meta">
+      <span>{{ item.get_status_display }}</span>
+      {% if item.category %}<a href="{{ item.category.get_absolute_url }}">{{ item.category.name }}</a>{% endif %}
+      {% if item.seeking_testers %}<span>Needs testers</span>{% elif item.seeking_feedback %}<span>Needs feedback</span>{% endif %}
+    </div>
+  </div>
+</article>

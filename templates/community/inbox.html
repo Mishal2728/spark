@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <h1><span>Messages</span>{% include "page_art.html" with art="mail" only %}</h1>
+  
+</header>
+<div class="rail-layout">
+  <aside class="topic-list">
+    <nav class="stack" aria-label="Message topics">
+      <a href="{% url 'community:inbox' %}" {% if not kind %}aria-current="page"{% endif %}>All conversations</a>
+      {% for value, label in kinds %}
+        <a href="{% url 'community:inbox' %}?kind={{ value }}" {% if value == kind %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <section aria-label="Conversations">
+    {% for thread in page %}
+    <article class="mail-row">
+      <span class="sender-letter" aria-hidden="true">{{ thread.counterpart.username|first|upper }}</span>
+      <div>
+        <div class="sender-line"><strong>{{ thread.counterpart.username }}</strong><time class="meta" datetime="{{ thread.last_message_at|date:'c' }}">{{ thread.last_message_at|date:"M j, Y" }}</time></div>
+        <h2><a href="{{ thread.get_absolute_url }}">{{ thread.subject }}</a></h2>
+        <p>{{ thread.latest_message|default:"No visible messages"|truncatewords:24 }}</p>
+
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty social-empty">
+      <h2>No conversations here</h2>
+      <p>Contact a community member from their profile, or start an inquiry from a product listing.</p>
+      <a class="button" href="{% url 'products:discover' %}">Browse products</a>
+    </div>
+    {% endfor %}
+    {% include 'community/pagination.html' %}
+  </section>
+</div>
+{% endblock %}

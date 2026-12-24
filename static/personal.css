@@ -1,0 +1,110 @@
+/* The sign-in character looks down at the username and shuts its eyes for passwords. */
+.access { max-width: 28rem; }
+.access .page-heading, .access > p { text-align: center; }
+.access .button { width: 100%; }
+.peek {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .36rem;
+  width: 5.25rem;
+  height: 3.75rem;
+  margin: 0 auto 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 50% 50% 15% 15% / 75% 75% 18% 18%;
+  background: var(--lemon);
+  box-shadow: .2rem .2rem var(--ink);
+  transform: rotate(-7deg);
+}
+.peek i {
+  display: block;
+  width: .85rem;
+  height: 1.25rem;
+  background: var(--ink);
+  border-radius: 50%;
+}
+.access:has(input:focus) .peek { transform: rotate(0); }
+.access:has(input:focus) .peek i { transform: translateY(.42rem); }
+.access:has(input[type=password]:focus) .peek i { transform: scale(1.1,.15); }
+.personal-form .step-list { padding: 0; list-style-position: inside; gap: .45rem; }
+.personal-form .step-list li { padding: .5rem .75rem; }
+.personal-form .step-list li[aria-current] { color: var(--ink); background: var(--lemon); border-radius: 1rem; }
+
+.page-heading.workspace {
+  background: var(--mint);
+  padding: clamp(1.15rem, 3.3vw, 2.8rem);
+  border-radius: 1.75rem;
+  margin-bottom: var(--gap);
+}
+.workspace.creator { background: var(--lemon); }
+.workspace.profile-header { background: var(--pink); }
+.workspace p { color: var(--ink); }
+.workspace > div { min-width: 0; }
+.workspace .profile-avatar {
+  width: clamp(4rem, 10vw, 7rem);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  background: var(--lemon);
+  color: var(--ink);
+  border: 2px solid;
+  box-shadow: .15rem .2rem;
+  transform: rotate(-7deg);
+}
+.role-label { margin-inline-start:var(--xs); font-weight:600; }
+.profile-sections h2 { margin-bottom: .55rem; }
+.personal-nav { padding: 0; font-weight: 600; }
+.personal-nav > a { border-radius: .75rem; display: flex; align-items: center; }
+.personal-nav > a[aria-current] { color: var(--ink); background: var(--mint); }
+.personal-nav > a[aria-current]::before, .active-session strong::before {
+  content: ""; display: inline-block; height: .5rem; width: .5rem; border-radius: 50%; background: currentColor; margin-right: .5rem;
+}
+.personal-feed > section { min-width: 0; }
+.personal-feed section:target h2 { background: var(--lemon); width: fit-content; }
+.ledger-entry { align-items: center; flex-wrap: wrap; }
+.ledger-entry > div:first-child { flex: 1 1 10rem; }
+.ledger-totals { display: flex; gap: 1.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.ledger-totals dt { font-size: .88rem; }
+.ledger-totals dd { margin: 0; font: 600 1.5rem var(--font-heading); }
+.personal-record { margin-top: 1rem; row-gap: 0; }
+.personal-record > .stack { gap: 0; }
+.personal-record details { border-bottom: 1px solid var(--line); }
+.personal-record summary { padding-block: .8rem; cursor: pointer; font-weight: 700; }
+.personal-record details[open] > .stack { padding-bottom: 1rem; }
+.shelf { max-width: 56rem; margin-inline: auto; }
+.shelf .page-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.shelf .page-heading p { color:var(--quiet); font-variant-numeric:tabular-nums; }
+.shelf-person { justify-content: start; }
+.shelf-person .account-initial { flex: none; width: 3rem; background: var(--pink); color: var(--ink); }
+.preferences { max-width: 64rem; }
+.preferences .active-session { border-left: 4px solid var(--brand); padding-left: 1rem; }
+.preferences .form-fields { gap: 1.25rem; }
+#id_interests, #id_appearance { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: .55rem; }
+#id_interests > div, #id_appearance > div { min-width: 0; }
+#id_interests label, #id_appearance label {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .48rem .85rem;
+}
+#id_interests label:has(:checked), #id_appearance label:has(:checked) { border-color: var(--ink); background: var(--mint); }
+#id_interests input, #id_appearance input { flex: none; margin: 0; }
+:root:has(.preferences input[name=appearance][value=dark]:checked) { color-scheme: dark; }
+:root:has(.preferences input[name=appearance][value=light]:checked) { color-scheme: light; }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .peek, .peek i { transition: transform .23s cubic-bezier(.25,1.5,.55,1); }
+  #id_interests label, #id_appearance label { transition: background-color .15s ease, transform .15s ease; }
+  #id_interests label:active, #id_appearance label:active { transform: scale(.96); }
+  .workspace .profile-avatar { transition: transform .3s cubic-bezier(.25,1.5,.55,1); }
+  .workspace:focus-within .profile-avatar, .workspace:hover .profile-avatar { transform: rotate(5deg); }
+}
+@media (max-width: 700px) {
+  .workspace.profile-header .actions { margin-left: 0; }
+  .personal-nav { gap: .25rem; }
+  .personal-nav > a { background: var(--surface); padding: .45rem .65rem; font-size: .95rem; }
+  .ledger-entry > div:first-child { flex-basis: 100%; }
+}

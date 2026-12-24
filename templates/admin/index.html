@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/dashboard.css' %}">{% endblock %}
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content %}
+<div id="content-main">
+  {% if perms.accounts.view_report or perms.accounts.change_report %}
+  <div class="module">
+    <table>
+      <caption>Moderation</caption>
+      <tbody><tr><th scope="row"><a href="{% url 'moderation' %}">Report queue and platform totals</a></th><td><a href="{% url 'admin:accounts_report_changelist' %}">Manage reports</a></td></tr></tbody>
+    </table>
+  </div>
+  {% endif %}
+  {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}

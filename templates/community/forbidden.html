@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="focus-form page-heading recovery"><span aria-hidden="true">403</span>
+  <h1>{{ title }}</h1>
+  <p>{{ detail }}</p>
+  <a class="button" href="{{ back_to }}">Continue</a>
+</section>
+{% endblock %}

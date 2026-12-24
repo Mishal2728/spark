@@ -1,0 +1,51 @@
+<div class="stack">
+  {% if can_join_community and community_tab == "feedback" %}
+    <div class="actions">
+      {% if user != product.creator %}
+        <a class="button" href="{% url 'validation:submit' product.pk %}">{% if already_responded %}Update your feedback{% else %}Give feedback{% endif %}</a>
+      {% endif %}
+    </div>
+  {% elif can_join_community %}
+    <div class="actions">
+      {% if community_tab == "reviews" %}
+        {% if user != product.creator %}<a class="button" href="{% url 'validation:contribute' product.pk 'reviews' %}">Write a review</a>{% endif %}
+      {% elif community_tab == "suggestions" %}
+        <a class="button" href="{% url 'validation:contribute' product.pk 'suggestions' %}">Suggest an improvement</a>
+      {% elif community_tab == "discussion" %}
+        <a class="button" href="{% url 'validation:contribute' product.pk 'discussion' %}">Start a discussion</a>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if community_entries %}
+    <div>
+      {% for entry in community_entries %}
+        <article class="list-row">
+          {% if community_tab == "feedback" %}
+            <h3><a href="{% url 'validation:feedback_thread' entry.pk %}">Feedback from {{ entry.author.username }}</a></h3>
+            <p class="meta">{{ entry.usefulness }}/5 usefulness · {% if entry.tried %}Self-reported trial{% else %}Hasn't tried it{% endif %} · {{ entry.created_at|date:"j M Y" }}</p>
+          {% else %}
+            <h3><a href="{% url 'validation:thread' entry.pk %}">{{ entry.title }}</a></h3>
+            <p class="meta">{{ entry.get_kind_display }}{% if entry.is_suggestion %} · {{ entry.get_status_display }} · {{ entry.vote_count }} vote{{ entry.vote_count|pluralize }}{% endif %}{% if entry.rating %} · {{ entry.rating }}/5{% endif %} · {{ entry.created_at|date:"j M Y" }}</p>
+          {% endif %}
+          {% if entry.body %}<p>{{ entry.body|truncatechars:260 }}</p>{% endif %}
+          <p class="meta">{{ entry.reply_count }} repl{{ entry.reply_count|pluralize:"y,ies" }}</p>
+        </article>
+      {% endfor %}
+    </div>
+    {% if community_entries.has_other_pages %}
+      <nav class="actions" aria-label="Community pages">
+        {% if community_entries.has_previous %}<a class="button secondary" href="?tab={{ community_tab }}&amp;community_page={{ community_entries.previous_page_number }}#community">Previous</a>{% endif %}
+        <span class="meta">Page {{ community_entries.number }} of {{ community_entries.paginator.num_pages }}</span>
+        {% if community_entries.has_next %}<a class="button secondary" href="?tab={{ community_tab }}&amp;community_page={{ community_entries.next_page_number }}#community">Next</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% elif community_tab == "feedback" %}
+    <p class="empty">No feedback yet. Try the product and share what happened.</p>
+  {% elif community_tab == "reviews" %}
+    <p class="empty">No reviews yet. Review the product after you've used it.</p>
+  {% elif community_tab == "suggestions" %}
+    <p class="empty">No suggestions yet. Share an improvement, feature request or bug report.</p>
+  {% elif community_tab == "discussion" %}
+    <p class="empty">No discussions yet. Start one with a question about this product.</p>
+  {% endif %}
+</div>

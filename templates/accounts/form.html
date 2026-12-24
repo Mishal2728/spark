@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Spark{% endblock %}
+{% block content %}
+<section class="focus-form personal-form">
+  <header class="page-heading"><h1><span>{{ title }}</span>{% include "page_art.html" with art="spark" only %}</h1><p>{{ subtext }}</p></header>
+  {% if creator_steps %}<ol class="step-list"><li aria-current="step">Creator profile</li><li>Product draft</li><li>Testing request</li></ol>{% endif %}
+  <form class="panel stack form-fields" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <div class="actions"><button class="button" type="submit">{{ action }}</button>
+    {% if skip %}<button class="button secondary" name="skip" value="1" formnovalidate>Skip for now</button>{% endif %}</div>
+  </form>
+</section>
+{% endblock %}

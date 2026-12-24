@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Publish a product update{% endblock %}
+{% block content %}
+  <div class="narrow">
+    <header class="page-heading">
+      <h1><span>Publish an update</span>{% include "page_art.html" with art="send" only %}</h1>
+      <p class="lede">Tell people following {{ product.name }} what changed.</p>
+    </header>
+    <form method="post" class="stack">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <div class="actions"><button class="button">Publish update</button><a href="{{ product.get_absolute_url }}">Cancel</a></div>
+    </form>
+  </div>
+{% endblock %}

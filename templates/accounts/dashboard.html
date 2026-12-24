@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}My activity · Spark{% endblock %}
+{% block content %}
+<header class="page-heading section-head workspace dashboard">
+  <div><h1><span>My activity</span>{% include "page_art.html" with art="activity" only %}</h1></div>
+  <a class="button" href="{% url 'products:discover' %}">Browse products</a>
+</header>
+<div class="rail-layout">
+  <nav class="rail-links personal-nav" aria-label="My activity">
+    <a href="{% url 'library' %}">Saved products</a>
+    <a href="{% url 'library' %}?tab=following">Followed products</a>
+    <a href="{% url 'library' %}?tab=creators">Followed creators</a>
+    <a href="{% url 'community:inbox' %}">Messages</a>
+    <a href="{% url 'community:notifications' %}">Notifications</a>
+    <a href="{% url 'settings' %}">Account settings</a>
+  </nav>
+  <div class="stack wide-gap personal-feed">
+    <section>
+      <header class="section-head"><h2>Products</h2><a href="{% url 'settings' %}#id_interests">Edit interests</a></header>
+      {% for product in recommended %}{% include "products/row.html" with item=product %}
+      {% empty %}<p class="empty">There are no published products for your interests yet. <a href="{% url 'products:discover' %}">Browse all products</a>.</p>{% endfor %}
+    </section>
+    <section>
+      <header class="section-head"><h2>Your posts and feedback</h2><a href="{% url 'community:problem_create' %}">Post a problem</a></header>
+      <div class="split personal-record">
+        <div class="stack">
+          <details{% if reviews %} open{% endif %}>
+            <summary>Reviews</summary>
+            <div class="stack">{% for item in reviews %}<a href="{% url 'validation:thread' item.pk %}">{{ item.title }}</a>{% empty %}<p class="meta">Your written reviews will appear here.</p>{% endfor %}</div>
+          </details>
+          <details{% if suggestions %} open{% endif %}>
+            <summary>Suggestions</summary>
+            <div class="stack">{% for item in suggestions %}<a href="{% url 'validation:thread' item.pk %}">{{ item.title }} <span class="meta">{{ item.get_status_display }}</span></a>{% empty %}<p class="meta">Your suggestions and feature requests will appear here.</p>{% endfor %}</div>
+          </details>
+          <details{% if feedback_items %} open{% endif %}>
+            <summary>Structured feedback</summary>
+            <div class="stack">{% for item in feedback_items %}<a href="{% url 'validation:feedback_thread' item.pk %}">{{ item.product.name }}</a>{% empty %}<p class="meta">Products you give structured feedback on will appear here.</p>{% endfor %}</div>
+          </details>
+        </div>
+        <div class="stack">
+          <details{% if problems %} open{% endif %}>
+            <summary>Problems you posted</summary>
+            <div class="stack">{% for item in problems %}<a href="{{ item.get_absolute_url }}">{{ item.title }}</a>{% empty %}<p class="meta">Share a problem you’d like someone to solve.</p>{% endfor %}</div>
+          </details>
+          <details{% if supported %} open{% endif %}>
+            <summary>Problems you support</summary>
+            <div class="stack">{% for item in supported %}<a href="{{ item.get_absolute_url }}">{{ item.title }}</a>{% empty %}<p class="meta">Support a problem from the community feed.</p>{% endfor %}</div>
+          </details>
+          <details{% if interests %} open{% endif %}>
+            <summary>Products you’re interested in</summary>
+            <div class="stack">{% for item in interests %}<a href="{{ item.get_absolute_url }}">{{ item.name }}</a>{% empty %}<p class="meta">Express interest from a product page to keep track of it.</p>{% endfor %}</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

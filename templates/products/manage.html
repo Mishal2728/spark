@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Manage products{% endblock %}
+{% block content %}
+  <header class="page-heading section-head">
+    <h1><span>Manage products</span>{% include "page_art.html" with art="library" only %}</h1>
+    <div class="actions"><a class="button" href="{% url 'products:create' %}">Add a product</a></div>
+  </header>
+  <nav class="tabs" aria-label="Listing visibility">
+    {% for key, label in states %}<a href="?state={{ key }}"{% if key == state %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  {% for item in page %}
+    <div class="product-manage-row">
+      {% include "products/row.html" %}
+      <div class="actions"><a href="{% url 'products:edit' item.slug %}">Edit</a><a href="{% url 'validation:analytics' item.pk %}">Product stats</a></div>
+    </div>
+  {% empty %}<p class="empty">No {{ state }} products. <a href="{% url 'products:create' %}">Add a product</a>.</p>{% endfor %}
+  {% include "products/pagination.html" %}
+{% endblock %}

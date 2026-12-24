@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sessions · Spark{% endblock %}
+{% block content %}
+<header class="page-heading"><h1><span>Active sessions</span>{% include "page_art.html" with art="control" only %}</h1><p>See when you signed in and close sessions you no longer use.</p></header>
+<div class="rail-layout preferences">
+  {% include "accounts/settings_nav.html" %}
+  <section>
+    {% for item in sessions %}
+      <div class="list-row{% if item.session_key == current %} active-session{% endif %}">
+        <div><strong>{% if item.session_key == current %}Current session{% else %}Other session{% endif %}</strong><p class="meta">Signed in {{ item.created_at|date:"M j, Y, H:i T" }}</p></div>
+        {% if item.session_key != current %}
+          <form method="post">{% csrf_token %}<button class="button secondary" name="session_id" value="{{ item.pk }}">Sign out session</button></form>
+        {% endif %}
+      </div>
+    {% empty %}<p class="empty">No tracked sessions. Your current session is active.</p>{% endfor %}
+    <form method="post" class="quiet-actions">{% csrf_token %}<button class="button secondary" name="all" value="1">Sign out all other sessions</button></form>
+  </section>
+</div>
+{% endblock %}

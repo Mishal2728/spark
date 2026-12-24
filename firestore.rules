@@ -1,0 +1,24 @@
+// sparkProfiles/{uid}: private Spark account settings. The document ID is the
+// immutable Firebase UID. Required fields: displayName (string, 0..80), bio
+// (string, 0..600), appearance (light/dark/system), onboarded (bool).
+// Public handles, roles, emails and credentials never come from this document.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() { return request.auth != null; }
+    function isOwner(uid) { return isAuthenticated() && request.auth.uid == uid; }
+    function isValidProfile(data) {
+      let fields = ['displayName', 'bio', 'appearance', 'onboarded'];
+      return data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+        && data.displayName is string && data.displayName.size() <= 80
+        && data.bio is string && data.bio.size() <= 600
+        && data.appearance in ['light', 'dark', 'system']
+        && data.onboarded is bool;
+    }
+    match /sparkProfiles/{uid} {
+      allow get, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidProfile(request.resource.data);
+    }
+    // All other paths, subcollections and collection queries are denied by default.
+  }
+}

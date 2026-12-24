@@ -1,0 +1,58 @@
+@font-face {
+  font-family: Atkinson;
+  src: url("fonts/atkinson.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Bricolage;
+  src: url("fonts/bricolage.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: light-dark(#f5f5f3, #202020);
+  --canvas: light-dark(#fff, #000);
+  --surface: light-dark(#fff, #141414);
+  --ink: light-dark(#191a17, #faf9ef);
+  --quiet: light-dark(#53544f, #c4c4bc);
+  --brand: light-dark(#293dc5, #bdc8ff);
+  --action-ink: light-dark(#fff, #171937);
+  --lemon: light-dark(#ffdf55, #55461c);
+  --mint: light-dark(#caf1da, #284536);
+  --pink: light-dark(#ffc6de, #573144);
+  --signal: var(--mint);
+  --signal-ink: var(--ink);
+  --line: light-dark(#d5d5ca, #494b46);
+  --danger: light-dark(#a12c40, #ffabb6);
+  --font-heading: Bricolage, "Arial Narrow", system-ui, sans-serif;
+  --font-body: Atkinson, system-ui, sans-serif;
+  --measure: 67ch;
+  --container: 100%;
+  --unit: .25rem;
+  --xs: calc(2 * var(--unit));
+  --sm: calc(3 * var(--unit));
+  --md: calc(4 * var(--unit));
+  --lg: calc(6 * var(--unit));
+  --space: clamp(var(--md), 2.2vw, 2rem);
+  --gap: var(--space);
+  --control: max(44px, 2.875rem);
+  --radius: .625rem;
+  --panel-radius: 1rem;
+  --control-border: light-dark(#838580, #81827e);
+  --control-pad: clamp(.75rem, 1.25vw, 1.125rem);
+  --caption: .9rem;
+  --label: .96rem;
+  --title: clamp(1.875rem, 1.4rem + 2.35vw, 3.25rem);
+  --section: clamp(1.5rem, 1.15rem + 1.25vw, 2rem);
+  --subtitle: clamp(1.15rem, 1.025rem + .45vw, 1.35rem);
+  --heading-weight: 720;
+  --fast: 150ms;
+  --ease: cubic-bezier(.2,.7,.25,1);
+  --popover-shadow: 0 8px 32px rgb(0 0 0 / .13);
+  --gutter: max(clamp(.875rem, 2vw, 2rem), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+

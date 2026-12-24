@@ -1,0 +1,92 @@
+/* Problems and conversations share the silhouette of a speech bubble. */
+.problem-banner, .response-note, .social-empty {
+  background: var(--lemon);
+  color: var(--ink);
+  border-radius: 1.7rem 1.7rem 1.7rem .15rem;
+  padding: var(--gap);
+}
+.problem-banner { position: relative; isolation: isolate; }
+.problem-banner p, .social-empty p { color: inherit; max-width: 52ch; }
+.problem-banner h1 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
+.problem-feed { max-inline-size: none; }
+.problem-feed .problem-toolbar { align-items: end; gap: .85rem; }
+.problem-toolbar .actions { align-items: center; }
+.need-row { padding: 1.5rem 0; }
+.need-row h2 a, .mail-row h2 a { color: var(--ink); text-decoration: none; }
+.need-row h2 a:is(:focus-visible,:hover), .mail-row:hover h2 a { color: var(--brand); text-decoration: underline; }
+.need-count { flex: none; padding: .6rem 1rem; background: var(--mint); border-radius: 1rem 1rem .1rem 1rem; }
+.problem-feed .empty { padding: var(--gap) 0; }
+.sample-need { margin-top: .85rem; max-width: 66ch; }
+.sample-need summary, .extra-context summary { cursor: pointer; min-height: 2.75rem; padding: .55rem 0; color: var(--brand); font-weight: 700; }
+.sample-need blockquote { font-size: 1.25rem; background: var(--pink); margin: .25rem 0 .75rem; padding: 1.4rem; border-radius: 1rem 1rem 1rem .1rem; }
+.need-jumps { margin-bottom: var(--gap); }
+.need-layout h2 { font-size: 1.6rem; }
+.need-layout > section { gap: 1.5rem; }
+.need-layout.split { grid-template-columns: minmax(0, 1fr) minmax(18rem, 35%); }
+.response-note { padding: clamp(1rem, 2vw, 1.75rem); }
+.response-note button { width: 100%; }
+.response-note .meta, .response-note a { color: inherit; }
+.need-section { border-top: 2px solid var(--ink); margin-top: var(--gap); padding-top: var(--gap); }
+.need-section header { justify-content: space-between; }
+.need-section .list-row:target, .community-message:target { outline: 3px solid var(--brand); outline-offset: 4px; }
+.need-section .community-thread { display: block; }
+.need-section .community-replies { border-left: .2rem solid var(--mint); }
+.community-thread .actions a, .need-jumps a, .community-message a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+.compose form.panel, #reply-form { border: none; border-top: .5rem solid var(--mint); border-radius: 0 0 1rem 1rem; }
+.compose blockquote { margin: 0; }
+.extra-context { border-block: 1px solid var(--line); }
+.extra-context[open] { padding-bottom: 1rem; }
+.topic-list nav { gap: .3rem; }
+.topic-list a, .community-inbox-rail nav > a, .community-inbox-rail .list-row a {
+  display: block; padding: .6rem .8rem; color: var(--ink); text-decoration: none;
+  min-height: 2.75rem; border-radius: .75rem .75rem .75rem .1rem;
+}
+.topic-list a:is([aria-current],:hover), .community-inbox-rail nav a:is([aria-current],:hover) { background: var(--lemon); }
+.topic-list a[aria-current], .community-inbox-rail a[aria-current] { font-weight: 700; }
+.community-inbox-rail h2 { font-size: 1.25rem; }
+.community-inbox-rail .list-row { display: block; padding: .45rem 0; }
+.community-inbox-rail .meta { padding-inline: .8rem; }
+.mail-row { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+.mail-row h2 { font-size: 1.32rem; }
+.mail-row h2 a::after { content: ""; position: absolute; inset: 0; }
+.sender-letter { display: grid; place-content: center; width: 2.75rem; height: 2.75rem; background: var(--pink); border-radius: 50%; font: 600 1.6rem var(--font-heading); }
+.sender-line { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: .4rem; }
+.message-log { display: grid; gap: 1rem; }
+.community-message { width: fit-content; max-width: 88%; border: 1px solid var(--line); border-radius: 1.25rem 1.25rem 1.25rem 0; padding: 1rem 1.25rem; }
+.community-message.from-you { justify-self: end; background: var(--mint); border-radius: 1.25rem 1.25rem 0 1.25rem; border-color: transparent; }
+.from-you .meta { color: inherit; }
+.activity-log { max-width: 48rem; margin: auto; }
+.activity-log section > h2 { margin: 1.4rem 0 .65rem; font-size: 1.4rem; }
+.activity-log .list-row { align-items: center; padding: 1rem; }
+.activity-log form { flex: none; }
+.unread-note { border-inline-start: .25rem solid var(--brand); background: var(--surface); }
+.unread-note span { color: var(--ink); padding: .1rem .35rem; background: var(--lemon); }
+.social-empty { background: var(--mint); border: 0; }
+.social-empty > a, .recovery > a { display: inline-flex; margin-top: 1.25rem; }
+.recovery { margin-block: 5vh; text-align: center; }
+.recovery span { display: inline-block; padding: 0 1rem; margin-bottom: 1.5rem; background: var(--pink); transform: rotate(-6deg); font: 600 4rem/1.2 var(--font-heading); }
+.report-layout { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 4fr); gap: 1.5rem; }
+.report-layout > p { grid-column: -2/-1; }
+.report-layout table { width: 100%; }
+.report-layout nav { display: flex; flex-wrap: wrap; padding-bottom: .7rem; }
+.report-layout nav a { padding: .9rem; }
+.report-layout nav [aria-current] { background: var(--selected-bg); text-decoration: underline; }
+.report-list { overflow: auto; }
+@media (max-width: 700px) {
+  .need-layout.split, .report-layout { grid-template-columns: minmax(0,1fr); }
+  .topic-list nav { display: flex; flex-wrap: wrap; }
+  .problem-feed .problem-toolbar { grid-template-columns: minmax(0,1fr); gap: .5rem; }
+  .mail-row { gap: .65rem; }
+  .activity-log .list-row { padding: .75rem; }
+  .community-message { max-width: 95%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sender-letter { transition: transform 180ms ease-out; }
+  .mail-row:is(:hover,:focus-within) .sender-letter { transform: rotate(-8deg) scale(1.08); }
+  .community-message:has(#last-entry:target), .need-section .list-row:target, #reply-form:target {
+    animation: highlight-target 1.1s ease-out;
+  }
+  .recovery span { animation: settle-note 360ms ease-out; }
+  @keyframes highlight-target { from { box-shadow: 0 0 0 .3rem var(--brand); } to { box-shadow: 0 0 0 .7rem transparent; } }
+  @keyframes settle-note { from { transform: rotate(7deg) translateY(-.5rem); } }
+}

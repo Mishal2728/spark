@@ -1,0 +1,66 @@
+html[data-theme="dark"] {--body-bg:#000}
+html[data-theme="light"] {--body-bg:#fff}
+.staff-theme {display:inline-flex;margin-left:.65rem}
+.staff-theme button {background:transparent;color:inherit;border:1px solid currentColor;padding:.5rem .75rem;border-radius:.5rem;cursor:pointer}
+body.dashboard #content {width:auto}
+@media (prefers-reduced-motion:no-preference) {
+  .report-layout .module, .dashboard #content-main .module {animation:staff-open .4s ease-out}
+  .report-layout tr, .dashboard #content-main tr {transition:background-color .18s}
+  .report-layout tr:hover, .dashboard #content-main tr:hover {background:var(--selected-bg)}
+  @supports (animation-timeline:view()) {
+    .report-layout .module, .dashboard #content-main .module {
+      animation-timeline:view();animation-range:entry 0% entry 30%;animation-fill-mode:both;
+    }
+  }
+  @keyframes staff-open {from {opacity:.65;transform:translateY(8px)}}
+}
+html[data-theme=dark] {color-scheme:dark}
+html[data-theme=light] {color-scheme:light}
+html[data-theme] {
+  --font-family-primary:var(--font-body);
+  --header-bg:var(--ink);--header-color:var(--canvas);--header-link-color:var(--canvas);
+  --header-branding-color:var(--canvas);--breadcrumbs-bg:var(--paper);--breadcrumbs-fg:var(--ink);
+  --breadcrumbs-link-fg:var(--brand);--button-bg:var(--brand);--button-fg:var(--action-ink);
+  --button-hover-bg:color-mix(in srgb,var(--brand) 86%,var(--ink));
+  --default-button-bg:var(--brand);--default-button-hover-bg:var(--button-hover-bg);
+  --link-fg:var(--brand);--link-hover-color:var(--ink);--link-selected-fg:var(--ink);
+  --primary:var(--brand);--primary-fg:var(--action-ink);
+}
+#content h1,#site-name {font-family:var(--font-heading);font-weight:var(--heading-weight)}
+#content :is(input[type=submit],button.button,.button),.staff-theme button,#logout-form button,.report-layout nav a {
+  box-sizing:border-box;min-height:44px;min-width:44px;border-radius:var(--radius);font-weight:600
+}
+#content :focus-visible,.staff-theme :focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.report-layout td {font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce) {
+  #container :is(a,button,input,.button) {transition:none}
+}
+#header #user-tools a, #logout-form button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+  box-sizing:border-box;text-transform:none;letter-spacing:normal;font-size:.9rem;
+}
+#header #user-tools a {border-bottom:0;text-decoration:underline;text-underline-offset:.2em}
+.staff-theme button {touch-action:manipulation;color:var(--header-color)}
+.staff-theme button:hover {color:var(--header-bg);background:var(--header-color)}
+#content .module caption,.report-layout .module h2 {font-size:.95rem;text-transform:none;letter-spacing:0;font-weight:600}
+#content :is(input[type=submit],button.button) {padding-inline:var(--sm);line-height:1.3}
+#content .module tbody a {display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+#content .module tbody :is(td,th) {padding-block:.25rem;vertical-align:middle}
+@media(max-width:700px){
+  #header #user-tools {line-height:1.5}
+  #header .staff-theme {margin:0}
+  .report-layout .module {min-width:0}
+}
+#header #site-name a:link, #header #site-name a:visited {color:var(--header-link-color)}
+#header #site-name a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+#content .datetime label.date-part {display:inline;float:none;width:auto;padding:0;margin:0}
+#content .datetime input {min-height:44px;box-sizing:border-box}
+html[data-theme] {
+  --secondary:var(--header-bg);
+  --object-tools-bg:var(--brand);
+  --object-tools-fg:var(--action-ink);
+  --object-tools-hover-bg:var(--button-hover-bg);
+}
+#container .breadcrumbs a {text-decoration:underline;text-underline-offset:.2em}
+#container .submit-row a.deletelink {color:#fff}
+#container .selector-chosen-title :is(label,.helptext) {color:var(--header-link-color)}

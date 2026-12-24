@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}{% if product %}Edit {{ product.name }}{% else %}Add a product{% endif %}{% endblock %}
+{% block content %}
+  <header class="page-heading">
+    <h1><span>{% if product %}Edit {{ product.name }}{% else %}Add a product{% endif %}</span>{% include "page_art.html" with art="pencil" only %}</h1>
+    <p class="lede">Describe your product and the feedback you need.</p>
+  </header>
+  <div class="rail-layout editor-layout">
+    <aside class="editor-nav">
+    <nav class="section-links" aria-label="Editor sections">
+      {% for anchor, label, fields in sections %}<a href="#{{ anchor }}">{{ label }}</a>{% endfor %}
+      {% if product %}<a href="{{ product.get_absolute_url }}">Preview product</a>{% endif %}
+    </nav>
+    <div hidden class="listing-sample">
+      <p class="meta">Product preview</p>
+      <h3></h3>
+      <p class="sample-description"></p>
+    </div>
+    </aside>
+    <div>
+      <form method="post" enctype="multipart/form-data" class="stack product-editor">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% if form.errors %}<div class="empty" role="alert">Review the fields marked below.</div>{% endif %}
+        {% for anchor, label, fields in sections %}
+          <fieldset class="editor-section" id="{{ anchor }}">
+            <legend>{{ label }}</legend>
+            {% for field in fields %}
+              <div class="field{% if field.errors %} field-error{% endif %}">
+                {{ field.errors }}
+                {% if field.field.widget.input_type == 'checkbox' %}
+                  <label class="checkbox">{{ field }} {{ field.label }}</label>
+                {% else %}
+                  {{ field.label_tag }}
+                  {{ field }}
+                {% endif %}
+                {% if field.help_text %}<div id="{{ field.auto_id }}_helptext" class="helptext">{{ field.help_text }}</div>{% endif %}
+              </div>
+            {% endfor %}
+          </fieldset>
+        {% endfor %}
+        <div class="actions">
+          {% if product.state == "published" %}
+            <button name="intent" value="save" class="button">Save changes</button>
+          {% else %}
+            <button name="intent" value="publish" class="button">Publish product</button>
+            <button name="intent" value="save" class="button secondary">{% if product.state == "archived" %}Save changes{% else %}Save draft{% endif %}</button>
+          {% endif %}
+          {% if product %}<a href="{{ product.get_absolute_url }}">Cancel</a>{% else %}<a href="{% url 'products:manage' %}">Cancel</a>{% endif %}
+        </div>
+      </form>
+      {% if product.media.all %}
+        <section class="spaced stack">
+          <h2>Uploaded images</h2>
+          <div class="product-gallery">
+            {% for media in product.media.all %}
+              <div class="stack">
+                <img width="640" height="400" src="{{ media.get_absolute_url }}" alt="{{ media.get_kind_display }}" loading="lazy" decoding="async">
+                <form method="post" data-confirm="Remove this image? This cannot be undone." action="{% url 'products:remove_media' media.pk %}">
+                  {% csrf_token %}<button class="button secondary">Remove {{ media.get_kind_display|lower }}</button>
+                </form>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+      {% if product %}
+        <section class="spaced stack">
+          <h2>Listing visibility</h2>
+          <p>Archiving hides the listing and keeps its feedback and updates. Deleting permanently removes the product.</p>
+          <div class="actions">
+            {% if product.state != "archived" %}
+              <form method="post" action="{% url 'products:archive' product.slug %}">{% csrf_token %}<button class="button secondary">Archive product</button></form>
+            {% endif %}
+            <a href="{% url 'products:delete' product.slug %}" class="button tertiary danger-link">Delete product</a>
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  </div>
+  <script>
+    (() => {
+      const form = document.querySelector('.product-editor');
+      const sample = document.querySelector('.listing-sample');
+      const fields = form.elements;
+      function preview() {
+        const request = (fields.seeking_testers.checked || fields.seeking_feedback.checked)
+          && fields.feedback_request.value.trim();
+        sample.querySelector('h3').textContent = fields.namedItem('name').value.trim() || 'Product name';
+        sample.querySelector('.sample-description').textContent = request || fields.summary.value.trim() || 'Add a short summary to see it here.';
+      }
+      preview();
+      sample.hidden = false;
+      form.addEventListener('input', preview);
+      form.addEventListener('focusin', event => {
+        const section = event.target.closest('fieldset');
+        document.querySelectorAll('.editor-nav a[href^="#"]').forEach(link => {
+          if (section && link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    })();
+  </script>
+{% endblock %}

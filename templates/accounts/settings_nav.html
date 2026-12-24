@@ -1,0 +1,8 @@
+<nav class="rail-links personal-nav" aria-label="Account settings">
+  <a href="{% url 'settings' %}"{% if request.resolver_match.url_name == 'settings' %} aria-current="page"{% endif %}>Profile</a>
+  <a href="{% url 'change_password' %}"{% if request.resolver_match.url_name == 'change_password' %} aria-current="page"{% endif %}>Password</a>
+  <a href="{% url 'sessions' %}"{% if request.resolver_match.url_name == 'sessions' %} aria-current="page"{% endif %}>Sessions</a>
+  <a href="{% url 'appearance' %}"{% if request.resolver_match.url_name == 'appearance' %} aria-current="page"{% endif %}>Appearance</a>
+  <a href="{% url 'blocked' %}"{% if request.resolver_match.url_name == 'blocked' %} aria-current="page"{% endif %}>Blocked accounts</a>
+  <a href="{% url 'delete_account' %}"{% if request.resolver_match.url_name == 'delete_account' %} aria-current="page"{% endif %}>Delete account</a>
+</nav>

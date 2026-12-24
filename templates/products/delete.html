@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ product.name }}{% endblock %}
+{% block content %}
+  <div class="narrow">
+    <header class="page-heading">
+      <h1>Delete {{ product.name }}?</h1>
+      <p class="lede">This permanently removes its listing, media, feedback and updates.</p>
+    </header>
+    <form method="post" class="actions">
+      {% csrf_token %}
+      <button class="button danger">Delete product</button>
+      <a href="{% url 'products:edit' product.slug %}">Keep product</a>
+    </form>
+  </div>
+{% endblock %}

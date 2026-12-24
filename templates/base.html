@@ -1,0 +1,109 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-appearance="{{ spark_appearance|default:'light' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="{% if spark_appearance == 'dark' %}#000000{% else %}#ffffff{% endif %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page_description|default:'Discover useful products and share feedback with the people who make them.'|truncatechars:160 }}">
+  {% if indexable and not request.GET %}
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  {% else %}
+  <meta name="robots" content="noindex, follow">
+  {% endif %}
+  <title>{% block title %}Spark · Products worth trying{% endblock %}</title>
+  <link rel="icon" href="{% static 'spark-icon.png' %}" type="image/png">
+  <link rel="preload" href="{% static 'fonts/atkinson.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/bricolage.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'spark.css' %}">
+  <link rel="stylesheet" href="{% static 'controls.css' %}">
+  <link rel="stylesheet" href="{% static 'products/products.css' %}">
+  <link rel="stylesheet" href="{% static 'personal.css' %}">
+  <link rel="stylesheet" href="{% static 'social.css' %}">
+  <link rel="stylesheet" href="{% static 'studio.css' %}">
+  <script defer src="{% static 'studio.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'layout.css' %}">
+  <script defer src="{% static 'vendor/gsap.min.js' %}"></script>
+  <script defer src="{% static 'vendor/ScrollTrigger.min.js' %}"></script>
+  <script defer src="{% static 'motion.js' %}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{{ request.resolver_match.url_name }}">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" translate="no" href="{% url 'home' %}" aria-label="Spark home"><span class="spark-mark" aria-hidden="true"></span>Spark</a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="{% url 'products:discover' %}"{% if current_section == 'discover' %} aria-current="location"{% endif %}>Products</a>
+      <a href="{% url 'products:categories' %}"{% if current_section == 'categories' %} aria-current="location"{% endif %}>Categories</a>
+      <a href="{% url 'community:problems' %}"{% if current_section == 'problems' %} aria-current="location"{% endif %}>Problems</a>
+      {% if creator_mode %}<a href="{% url 'creator_dashboard' %}"{% if request.resolver_match.url_name == 'creator_dashboard' %} aria-current="page"{% endif %}>My products</a>{% endif %}
+    </nav>
+    <form class="header-search" method="get" action="{% url 'products:discover' %}" role="search" aria-label="Find products">
+      <label class="sr-only" for="header-search">Search products</label>
+      <input type="search" name="q" id="header-search" placeholder="Search products…" autocomplete="off" value="{{ query|default:'' }}" maxlength="150">
+      <button class="search-submit" aria-label="Search products"><span class="search-mark" aria-hidden="true"></span></button>
+    </form>
+    <form class="theme-form" method="post" action="{% url 'set_theme' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <input type="hidden" name="appearance" value="{% if spark_appearance == 'dark' %}light{% else %}dark{% endif %}">
+      <button type="submit" class="theme-toggle" aria-label="Black theme" aria-pressed="{% if spark_appearance == 'dark' %}true{% else %}false{% endif %}">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+        </svg>
+      </button>
+      <span role="alert" class="theme-error"></span>
+    </form>
+    <div class="header-actions">
+      {% if user.is_authenticated %}
+        <a class="desktop-action text-link" href="{% url 'community:inbox' %}">Messages</a>
+        <a class="desktop-action text-link notices-link" href="{% url 'community:notifications' %}">Notifications{% if has_unread_notifications %}<span class="unread-dot"><span class="sr-only">Unread notifications</span></span>{% endif %}</a>
+        <details class="account-menu">
+          <summary class="account-trigger"><span class="account-initial" aria-hidden="true">{{ user.profile.name|first }}</span><span>Account</span></summary>
+          <div class="menu-sheet">
+            <strong>{{ user.profile.name }}</strong>
+            <a href="{% url 'dashboard' %}">{% if creator_mode %}My products{% else %}My activity{% endif %}</a>
+            <a href="{% url 'profile' user.username %}">My profile</a>
+            <a href="{% url 'library' %}">Saved and following</a>
+            <a href="{% url 'community:inbox' %}">Messages</a>
+            <a href="{% url 'community:notifications' %}">Notifications{% if has_unread_notifications %} (unread){% endif %}</a>
+            <a href="{% url 'settings' %}">Settings</a>
+            {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administration</a>{% endif %}
+            {% if creator_mode %}
+            <form method="post" action="{% url 'switch_mode' 'public' %}">{% csrf_token %}<button>My activity</button></form>
+            {% else %}
+            <form method="post" action="{% url 'switch_mode' 'creator' %}">{% csrf_token %}<button>{% if user.profile.is_creator %}My products{% else %}Become a creator{% endif %}</button></form>
+            {% endif %}
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>
+          </div>
+        </details>
+      {% else %}
+        <a class="text-link" href="{% url 'login' %}">Sign in</a>
+        <a class="button compact" href="{% url 'register' %}">Join Spark</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main class="site-main" id="main-content" tabindex="-1">
+  {% if messages %}
+    <div class="flash-stack" role="status">
+      {% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <span>Spark</span>
+  <nav aria-label="Footer"><a href="{% url 'products:discover' %}">Products</a><a href="{% url 'products:categories' %}">Categories</a><a href="{% url 'community:problems' %}">Problems</a></nav>
+</footer>
+<nav class="mobile-nav" aria-label="Mobile">
+  <a href="{% url 'products:discover' %}"{% if current_section == 'discover' %} aria-current="location"{% endif %}>Products</a>
+  <a href="{% url 'products:categories' %}"{% if current_section == 'categories' %} aria-current="location"{% endif %}>Categories</a>
+  <a href="{% url 'community:problems' %}"{% if current_section == 'problems' %} aria-current="location"{% endif %}>Problems</a>
+  {% if user.is_authenticated %}<a href="{% url 'dashboard' %}"{% if current_section == 'you' %} aria-current="location"{% endif %}>Account{% if has_unread_notifications %}<span class="unread-dot"><span class="sr-only">Unread notifications</span></span>{% endif %}</a>{% else %}<a href="{% url 'login' %}"{% if request.resolver_match.url_name == 'login' %} aria-current="page"{% endif %}>Sign in</a>{% endif %}
+</nav>
+</body>
+</html>

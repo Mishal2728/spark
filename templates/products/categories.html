@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Browse categories · Spark{% endblock %}
+{% block content %}
+<header class="page-heading section-head browse-heading">
+  <div><h1><span>Categories</span>{% include "page_art.html" with art="folder" only %}</h1><p>Find products by what they help you do.</p></div>
+  <a class="button secondary" href="{% url 'products:discover' %}">All products</a>
+</header>
+{% if categories %}
+  <ul class="category-index" aria-label="Product categories">
+    {% for category in categories %}
+      <li>
+        <a href="{{ category.get_absolute_url }}">
+          <span>{{ category.name }}</span>
+          {% if category.public_count %}<span class="meta">{{ category.public_count }} product{{ category.public_count|pluralize }}</span>{% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty">Categories haven’t been added yet. <a href="{% url 'products:discover' %}">Browse all products</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+  <nav class="breadcrumb meta" aria-label="Breadcrumb">
+    <a href="{% url 'products:discover' %}">Products</a>
+    {% if product.category %}<span aria-hidden="true">/</span><a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>{% endif %}
+  </nav>
+  <header class="page-heading product-heading">
+    <div class="product-title">
+      {% if logo %}<img src="{{ logo.get_absolute_url }}" alt="" width="62" height="62">{% endif %}
+      <div><h1>{{ product.name }}</h1>{% if product.summary %}<p class="lede">{{ product.summary }}</p>{% endif %}</div>
+    </div>
+    <div class="product-meta meta">
+      <span class="status-label">{{ product.get_status_display }}</span>
+      <span>{{ product.get_availability_display }}</span>
+      <span>Made by <a href="{% url 'profile' product.creator.username %}">{{ product.creator.username }}</a></span>
+      {% if product.open_source %}<span>Open source</span>{% endif %}
+      {% if product.is_hidden %}<span class="status-label">Hidden by moderation</span>
+      {% elif not public %}<span class="status-label">{{ product.get_state_display }}</span>{% endif %}
+    </div>
+    {% if owner %}
+      <div class="actions">
+        <a class="button secondary" href="{% url 'products:edit' product.slug %}">Edit listing</a>
+        <a class="button secondary" href="{% url 'validation:analytics' product.pk %}">Product stats</a>
+        {% if public %}<a class="button secondary" href="{% url 'products:update_create' product.slug %}">Publish update</a>{% endif %}
+      </div>
+    {% endif %}
+  </header>
+
+
+  <div class="split product-overview">
+    <aside class="callout testing-request">
+      <h2>{% if product.feedback_request or product.seeking_testers %}Testing request{% elif product.seeking_feedback %}Feedback welcome{% else %}Product access{% endif %}</h2>
+      {% if product.feedback_request %}<div class="prose">{{ product.feedback_request|linebreaks }}</div>
+      {% elif product.seeking_testers %}<p>Try the product and share what worked or got in your way.</p>
+      {% elif product.seeking_feedback %}<p>Tell the maker what would make this product more useful for you.</p>{% endif %}
+      <div class="actions">
+        {% if product.try_url %}
+          <a class="button" href="{{ product.try_url }}" target="_blank" rel="noopener noreferrer nofollow external">Try product</a>
+        {% endif %}
+        {% if can_interact %}<a class="button secondary" href="{% url 'validation:submit' product.pk %}">Give feedback</a>{% endif %}
+      </div>
+      {% if product.website != product.try_url or product.demo_url %}
+        <div class="actions product-links">
+          {% if product.website and product.website != product.try_url %}<a href="{{ product.website }}" target="_blank" rel="noopener noreferrer nofollow external">Visit website</a>{% endif %}
+          {% if product.demo_url %}<a href="{{ product.demo_url }}" target="_blank" rel="noopener noreferrer nofollow external">Open demo</a>{% endif %}
+        </div>
+      {% endif %}
+      {% if product.try_url or product.website or product.demo_url %}<p class="meta">External products and links are unverified.</p>{% endif %}
+    </aside>
+    <div class="stack">
+      {% if cover %}<a href="{{ cover.get_absolute_url }}" class="product-zoom"><img width="1280" height="720" class="product-cover" src="{{ cover.get_absolute_url }}" alt="{{ product.name }} cover" decoding="async" fetchpriority="high"></a>{% endif %}
+      {% if product.problem %}<section><h2>The problem</h2><div class="prose">{{ product.problem|linebreaks }}</div></section>{% endif %}
+      {% if product.solution %}<section><h2>The solution</h2><div class="prose">{{ product.solution|linebreaks }}</div></section>{% endif %}
+      {% if product.description %}<section><h2>About {{ product.name }}</h2><div class="prose">{{ product.description|linebreaks }}</div></section>{% endif %}
+      {% if product.audience %}<section><h2>Who it helps</h2><p>{{ product.audience }}</p></section>{% endif %}
+      {% if product.feature_list %}<section><h2>Features</h2><ul class="prose">{% for feature in product.feature_list %}<li>{{ feature }}</li>{% endfor %}</ul></section>{% endif %}
+      {% if product.tag_list %}<p class="meta product-meta">{% for tag in product.tag_list %}<a href="{% url 'products:discover' %}?q={{ tag|urlencode }}">{{ tag }}</a>{% endfor %}</p>{% endif %}
+    </div>
+  </div>
+
+  {% if screenshots %}
+    <section class="stack spaced" aria-labelledby="screenshots-heading">
+      <h2 id="screenshots-heading">Screenshots</h2>
+      <div class="product-gallery">
+        {% for image in screenshots %}<a class="product-zoom" href="{{ image.get_absolute_url }}"><img width="640" height="400" src="{{ image.get_absolute_url }}" alt="{{ product.name }} screenshot {{ forloop.counter }}" loading="lazy" decoding="async"></a>{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if cover or screenshots %}
+    <dialog class="gallery-view" aria-label="Product image">
+      <form method="dialog"><button class="button compact">Close</button></form>
+      <img alt="" width="1280" height="720">
+    </dialog>
+    <script>
+      (() => {
+        const viewer = document.querySelector('.gallery-view');
+        if (!viewer.showModal) return;
+        const image = viewer.querySelector('img');
+        for (const link of document.querySelectorAll('.product-zoom')) {
+          link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            image.src = link.href;
+            image.alt = link.querySelector('img').alt;
+            image.width = link.querySelector('img').naturalWidth || 1280;
+            image.height = link.querySelector('img').naturalHeight || 720;
+            viewer.showModal();
+          });
+        }
+        viewer.addEventListener('click', event => {
+          if (event.target === viewer) viewer.close();
+        });
+      })();
+    </script>
+  {% endif %}
+  {% if can_interact %}
+    <section class="spaced product-actions" id="product-actions" aria-labelledby="product-actions-heading">
+      <h2 id="product-actions-heading">Support this product</h2>
+      <div class="actions">
+        {% for kind, label, selected in actions %}
+          {% if request.user.is_authenticated %}
+            <form action="{% url 'products:action' product.slug kind %}" method="post">
+              {% csrf_token %}
+              <input type="hidden" name="selected" value="{% if selected %}0{% else %}1{% endif %}">
+              <button class="button secondary" aria-pressed="{% if selected %}true{% else %}false{% endif %}">{{ label }}</button>
+            </form>
+          {% else %}
+            <a class="button secondary" href="{% url 'login' %}?next={{ product.get_absolute_url|urlencode }}">{{ label }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="meta">Trying a product is recorded as self-reported.</p>
+      <div class="actions">
+        <a href="{% url 'community:contact' product.creator.username %}?product={{ product.pk }}">Contact creator</a>
+        {% for kind, label in inquiry_options %}<a href="{% url 'community:contact' product.creator.username %}?product={{ product.pk }}&amp;kind={{ kind }}">{{ label }}</a>{% endfor %}
+        <a href="{% url 'report' 'product' product.pk %}">Report product</a>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if public %}
+    <section id="community" class="spaced" aria-labelledby="community-heading">
+      <h2 id="community-heading">Community</h2>
+      <nav class="tabs product-tabs" aria-label="Community sections">
+        {% for key, label in tabs %}<a href="?tab={{ key }}#community"{% if tab == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+      </nav>
+      {% if tab == "updates" %}
+        {% for update in updates %}
+          <article class="list-row stack">
+            <h3>{{ update.title }}</h3>
+            <time class="meta" datetime="{{ update.created_at|date:'c' }}">{{ update.created_at|date:"M j, Y" }}</time>
+            <div class="prose">{{ update.body|linebreaks }}</div>
+          </article>
+        {% empty %}<p class="empty">The creator has not posted any updates yet.</p>{% endfor %}
+        {% include "products/pagination.html" with page=updates %}
+      {% else %}
+        {% include "validation/product_community.html" %}
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if related %}
+    <section class="spaced" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related products</h2>
+      {% for item in related %}{% include "products/row.html" %}{% endfor %}
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}{% if problem %}Edit problem{% else %}Post a problem{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow stack compose">
+  <header class="page-heading">
+    <a href="{% if problem %}{{ problem.get_absolute_url }}{% else %}{% url 'community:problems' %}{% endif %}">Problems</a>
+    <h1><span>{% if problem %}Edit problem{% else %}Post a problem{% endif %}</span>{% include "page_art.html" with art="pencil" only %}</h1>
+    <p>Explain what happens now and what would make it easier.</p>
+  </header>
+  <form method="post" class="panel stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>{{ form.title.as_field_group }}</div>
+    <div>{{ form.description.as_field_group }}</div>
+    <details class="extra-context"{% if problem or form.is_bound %} open{% endif %}>
+      <summary>Add details (optional)</summary>
+      <div class="stack">
+        <div>{{ form.why.as_field_group }}</div>
+        <div>{{ form.affected_people.as_field_group }}</div>
+        <div>{{ form.limitations.as_field_group }}</div>
+        <div>{{ form.expected_features.as_field_group }}</div>
+        <div>{{ form.desired_outcome.as_field_group }}</div>
+      </div>
+    </details>
+    <button class="button" type="submit">{% if problem %}Save changes{% else %}Post problem{% endif %}</button>
+  </form>
+  {% if problem %}
+  <details class="panel">
+    <summary>Archive problem</summary>
+    <p>Archiving takes this listing out of the public problem feed.</p>
+    <form method="post" action="{% url 'community:problem_archive' problem.pk %}">
+      {% csrf_token %}
+      <button class="button secondary" type="submit">Archive problem</button>
+    </form>
+  </details>
+  {% endif %}
+</div>
+{% endblock %}

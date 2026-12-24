@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="narrow"><div class="page-heading">
+  <p class="meta"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></p>
+  <h1><span>{{ heading }}</span>{% include "page_art.html" with art="pencil" only %}</h1>
+</div>
+<form method="post" class="panel stack">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <div class="actions">
+    <button class="button" type="submit">{{ action }}</button>
+    <a class="button secondary" href="{{ back_url }}">Cancel</a>
+  </div>
+</form></div>
+{% endblock %}

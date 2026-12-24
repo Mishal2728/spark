@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{% if creator %}Share a solution or update{% else %}Suggest a solution{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow stack compose">
+  <header class="page-heading">
+    <a href="{{ problem.get_absolute_url }}">{{ problem.title }}</a>
+    <h1><span>{% if creator %}Share a solution or update{% else %}Suggest a solution{% endif %}</span>{% include "page_art.html" with art="spark" only %}</h1>
+    <p>{% if creator %}Propose a way forward, share your progress, or invite interested people to try a product.{% else %}Describe a way to solve this problem and how it would help.{% endif %}</p>
+  </header>
+  <form method="post" class="panel stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="button" type="submit">Post to problem</button>
+  </form>
+</div>
+{% endblock %}

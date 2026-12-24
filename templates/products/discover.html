@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{% if category %}{{ category.name }}{% elif query %}Search products{% else %}Products{% endif %}{% endblock %}
+{% block content %}
+  {% if category %}<nav class="breadcrumb meta" aria-label="Breadcrumb"><a href="{% url 'products:categories' %}">Categories</a><span aria-hidden="true">/</span><span>{{ category.name }}</span></nav>{% endif %}
+  <header class="page-heading section-head browse-heading">
+    <div>
+      <h1><span>{% if query %}Search results{% elif category %}{{ category.name }}{% else %}Products{% endif %}</span>{% include "page_art.html" with art="compass" only %}</h1>
+      <p>{% if query %}Results for “{{ query }}”.{% elif category %}Products in {{ category.name }}.{% else %}Choose a product to see how it works or give feedback.{% endif %}</p>
+    </div>
+    <a class="button secondary" href="{% url 'products:categories' %}">Browse categories</a>
+  </header>
+
+  {% if show_collections %}
+    <nav class="collection-nav" aria-label="Product collections">
+      <a href="{% url 'products:discover' %}"{% if not collection %} aria-current="page"{% endif %}>All products</a>
+      <a href="{% url 'products:discover' %}?collection=testers"{% if collection == 'testers' %} aria-current="page"{% endif %}>Needs testers</a>
+      <a href="{% url 'products:discover' %}?collection=feedback"{% if collection == 'feedback' %} aria-current="page"{% endif %}>Needs feedback</a>
+      <a href="{% url 'products:discover' %}?collection=collaboration"{% if collection == 'collaboration' %} aria-current="page"{% endif %}>Work together</a>
+    </nav>
+  {% endif %}
+
+  {% if board %}
+    <section class="product-board" aria-label="Help wanted">
+      {% for label, key, item in board %}
+        <div class="board-column lane-{{ key }}">
+          <h2><a href="{% url 'products:discover' %}?collection={{ key }}">{{ label }}</a></h2>
+          <article class="board-item">
+            <h3><a href="{{ item.get_absolute_url }}">{{ item.name }}</a></h3>
+            <p>{% firstof item.feedback_request|truncatechars:100 item.summary %}</p>
+          </article>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <div class="rail-layout discovery-layout">
+    <aside class="discovery-rail">
+      <details class="discovery-filters" open>
+        <summary>Search and filters</summary>
+        <form method="get" action="{% url 'products:discover' %}" class="stack">
+          <div>
+            <label for="product-q">Search</label>
+            <input id="product-q" name="q" type="search" maxlength="150" value="{{ query }}" placeholder="Search products…" autocomplete="off">
+          </div>
+          <div>
+            <label for="product-category">Category</label>
+            <select id="product-category" name="category">
+              <option value="">All categories</option>
+              {% for choice in categories %}<option value="{{ choice.slug }}"{% if category.slug == choice.slug %} selected{% endif %}>{{ choice.name }}</option>{% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="product-collection">Collection</label>
+            <select id="product-collection" name="collection">
+              <option value="">All products</option>
+              {% for key, label in collections %}<option value="{{ key }}"{% if key == collection %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="product-stage">Development stage</label>
+            <select id="product-stage" name="stage">
+              <option value="">Any stage</option>
+              {% for key, label in stages %}<option value="{{ key }}"{% if key == stage %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="product-sort">Sort by</label>
+            <select id="product-sort" name="sort">
+              {% for key, label in sorts %}<option value="{{ key }}"{% if key == sort %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="actions">
+            <button class="button">Apply filters</button>
+            {% if category or query or collection or stage or sort != 'latest' %}<a class="button tertiary" href="{% url 'products:discover' %}">Clear filters</a>{% endif %}
+          </div>
+        </form>
+      </details>
+    </aside>
+    <section aria-labelledby="results-heading" class="product-results">
+      <div class="actions">
+        <h2 id="results-heading">{% if query or category or collection or stage %}Results{% else %}Products{% endif %}</h2>
+        <span class="meta">{{ page.paginator.count }} found</span>
+      </div>
+      {% for item in page %}{% include "products/row.html" %}{% empty %}
+        <div class="empty discovery-empty">
+          <h3>No products here yet</h3>
+          <p>{% if query or collection or stage %}Try another search or <a href="{% url 'products:discover' %}">see all products</a>.{% elif category %}This category has no published products. <a href="{% url 'products:categories' %}">Browse other categories</a>.{% else %}<a href="{% url 'community:problems' %}">See what people need</a> or <a href="{% url 'products:create' %}">list your own product</a>.{% endif %}</p>
+        </div>
+      {% endfor %}
+      {% include "products/pagination.html" %}
+    </section>
+  </div>
+  <script>
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      document.querySelector(".discovery-filters").open = false;
+    }
+  </script>
+{% endblock %}

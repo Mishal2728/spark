@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Spark{% endblock %}
+{% block content %}
+<section class="focus-form access">
+  <header class="page-heading"><span class="peek" aria-hidden="true"><i></i><i></i></span><h1>{{ title }}</h1>{% if subtext %}<p>{{ subtext }}</p>{% endif %}</header>
+  <form class="stack form-fields" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <script>
+      const username = document.getElementById('id_username');
+      if (username && matchMedia('(pointer: coarse)').matches) username.removeAttribute('autofocus');
+    </script>
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button" type="submit">{% if registering %}Create account{% else %}Sign in{% endif %}</button>
+  </form>
+  {% if firebase_login %}
+    {% if form.email %}<a href="?legacy=1{% if next %}&amp;next={{ next|urlencode }}{% endif %}">Sign in with an old username</a>
+    {% else %}<a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Sign in with email</a>{% endif %}
+  {% endif %}
+  <p>{% if registering %}Already have an account? <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Sign in</a>{% else %}New to Spark? <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a>{% endif %}</p>
+</section>
+{% endblock %}

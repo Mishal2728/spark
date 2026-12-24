@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}{% if is_feedback %}Feedback on {{ product.name }}{% else %}{{ entry.title }}{% endif %}{% endblock %}
+{% block content %}
+<section class="stack discussion-page">
+  <div class="page-heading">
+    <p class="meta"><a href="{{ back_url }}">{{ product.name }} community</a></p>
+    {% if is_feedback %}
+      <h1><span>Feedback on {{ product.name }}</span>{% include "page_art.html" with art="chat" only %}</h1>
+    {% else %}
+      <h1><span>{{ entry.title }}</span>{% include "page_art.html" with art="chat" only %}</h1>
+    {% endif %}
+    <p class="meta">By <a href="{% url 'profile' entry.author.username %}">{{ entry.author.username }}</a> on {{ entry.created_at|date:"j M Y" }}{% if not is_feedback %} · {{ entry.get_kind_display }}{% endif %}</p>
+  </div>
+  <div class="panel stack">
+    {% if is_feedback %}
+      <p><strong>{{ entry.usefulness }}/5 usefulness</strong> · {% if entry.tried %}Self-reported trial{% else %}Hasn't tried it{% endif %}</p>
+      {% if entry.test_context %}<p>{{ entry.test_context|linebreaksbr }}</p>{% endif %}
+    {% elif entry.rating %}
+      <p><strong>{{ entry.rating }}/5</strong></p>
+    {% endif %}
+    {% if entry.body %}<p>{{ entry.body|linebreaksbr }}</p>{% endif %}
+    {% if private_feedback %}
+      <details>
+        <summary>Detailed feedback</summary>
+        <dl>
+          <dt>Solves a real problem</dt><dd>{{ entry.solves_problem|yesno:"Yes,No,Skipped" }}</dd>
+          <dt>Would use regularly</dt><dd>{{ entry.regular_use|yesno:"Yes,No,Skipped" }}</dd>
+          <dt>Would recommend</dt><dd>{{ entry.recommend|yesno:"Yes,No,Skipped" }}</dd>
+          <dt>Ease of understanding</dt><dd>{{ entry.clarity }}/5</dd>
+          <dt>Satisfaction</dt><dd>{{ entry.satisfaction }}/5</dd>
+          <dt>Interested in a completed version</dt><dd>{{ entry.completed_interest|yesno:"Yes,No,Skipped" }}</dd>
+          {% if entry.purchase_interest != None %}<dt>Would consider buying</dt><dd>{{ entry.purchase_interest|yesno:"Yes,No" }}</dd>{% endif %}
+          {% if entry.missing_features %}<dt>Missing features</dt><dd>{{ entry.missing_features|linebreaksbr }}</dd>{% endif %}
+          {% if entry.issues %}<dt>Problems experienced</dt><dd>{{ entry.issues|linebreaksbr }}</dd>{% endif %}
+        </dl>
+      </details>
+    {% endif %}
+    <div class="actions">
+      {% if show_suggestion %}
+        <p class="meta">{{ entry.get_status_display }} · {{ vote_count }} vote{{ vote_count|pluralize }}</p>
+        {% if can_reply and user != entry.author %}
+          <form method="post" action="{% url 'validation:vote' entry.pk %}">
+            {% csrf_token %}
+            {% if has_voted %}
+              <button class="button secondary" type="submit" name="vote" value="remove">Remove vote</button>
+            {% else %}
+              <button class="button secondary" type="submit" name="vote" value="add">Vote for this suggestion</button>
+            {% endif %}
+          </form>
+        {% elif not user.is_authenticated %}
+          <a href="{% url 'login' %}?next={{ request.path|urlencode }}">Sign in to vote</a>
+        {% endif %}
+      {% endif %}
+      {% if user.is_authenticated and user != entry.author %}
+        {% if is_feedback %}
+          <a href="{% url 'report' 'feedback' entry.pk %}">Report feedback</a>
+        {% else %}
+          <a href="{% url 'report' entry.report_kind entry.pk %}">Report {{ entry.report_kind }}</a>
+        {% endif %}
+      {% elif user == entry.author %}
+        {% if is_feedback %}
+          <a href="{% url 'validation:submit' product.pk %}">Edit feedback</a>
+        {% elif entry.kind == "review" %}
+          <a href="{% url 'validation:contribute' product.pk 'reviews' %}">Edit review</a>
+        {% endif %}
+      {% endif %}
+    </div>
+    {% if status_form %}
+      <form method="post" action="{% url 'validation:status' entry.pk %}" class="actions">
+        {% csrf_token %}
+        {{ status_form.as_div }}
+        <button class="button secondary" type="submit">Update status</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <section class="stack" aria-labelledby="replies-heading">
+    <div class="page-heading">
+      <h2 id="replies-heading">Replies</h2>
+    </div>
+    <div>
+      {% for reply in reply_page %}
+        <article class="list-row{% if reply.parent_id %} nested-reply{% endif %}" id="reply-{{ reply.pk }}">
+          {% if reply.parent_id and reply.parent.is_visible and reply.parent.author.is_active and reply.parent.author_id not in hidden_author_ids %}
+            <p class="meta">Reply to {{ reply.parent.author.username }}</p>
+          {% endif %}
+          <p class="meta">
+            <a href="{% url 'profile' reply.author.username %}">{{ reply.author.username }}</a>
+            {% if reply.author_id == product.creator_id %} · Creator{% endif %} · {{ reply.created_at|date:"j M Y, H:i" }}
+          </p>
+          <p>{{ reply.body|linebreaksbr }}</p>
+          <div class="actions">
+            {% if can_reply %}<a href="?page={{ reply_page.number }}&amp;reply_to={{ reply.pk }}#reply-form">Reply</a>{% endif %}
+            {% if user.is_authenticated and reply.author != user %}<a href="{% url 'report' 'comment' reply.pk %}">Report reply</a>{% endif %}
+          </div>
+        </article>
+      {% empty %}
+        <p class="empty">No replies yet.</p>
+      {% endfor %}
+    </div>
+    {% if reply_page.has_other_pages %}
+      <nav class="actions" aria-label="Reply pages">
+        {% if reply_page.has_previous %}<a class="button secondary" href="?page={{ reply_page.previous_page_number }}#replies-heading">Previous</a>{% endif %}
+        <span class="meta">Page {{ reply_page.number }} of {{ reply_page.paginator.num_pages }}</span>
+        {% if reply_page.has_next %}<a class="button secondary" href="?page={{ reply_page.next_page_number }}#replies-heading">Next</a>{% endif %}
+      </nav>
+    {% endif %}
+    {% if can_reply %}
+      <form class="panel stack" method="post" id="reply-form">
+        {% csrf_token %}
+        {% if reply_to %}
+          <p>Replying to {{ reply_to.author.username }}. <a href="?page={{ reply_page.number }}#reply-form">Reply to the thread instead</a></p>
+          <input type="hidden" name="parent" value="{{ reply_to.pk }}">
+        {% endif %}
+        {{ reply_form.as_div }}
+        <div class="actions"><button type="submit" class="button">Post reply</button></div>
+      </form>
+    {% elif not user.is_authenticated %}
+      <p><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Sign in</a> to reply.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

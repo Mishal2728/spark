@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="stack activity-log">
+  <header class="page-heading section-head">
+    <div>
+      <h1><span>Notifications</span>{% include "page_art.html" with art="bell" only %}</h1>
+      <p>{{ unread_count }} unread</p>
+    </div>
+    {% if unread_count %}
+    <form method="post" action="{% url 'community:notifications_read_all' %}">
+      {% csrf_token %}
+      <button class="button secondary" type="submit">Mark all as read</button>
+    </form>
+    {% endif %}
+  </header>
+  <nav class="tabs" aria-label="Filter notifications">
+    <a href="{% url 'community:notifications' %}" {% if not unread_only %}aria-current="page"{% endif %}>All activity</a>
+    <a href="{% url 'community:notifications' %}?show=unread" {% if unread_only %}aria-current="page"{% endif %}>Unread</a>
+  </nav>
+  <section aria-label="Notification activity">
+    {% for note in page %}
+      {% ifchanged note.created_at|date:"Y-m-d" %}
+        <h2>{{ note.created_at|date:"M j, Y" }}</h2>
+      {% endifchanged %}
+      <article class="list-row{% if not note.read_at %} unread-note{% endif %}">
+        <div><time class="meta" datetime="{{ note.created_at|date:'c' }}">{{ note.created_at|date:"g:i a" }}</time><p>{{ note.text }}{% if not note.read_at %} <span class="meta">Unread</span>{% endif %}</p></div>
+        {% if note.url or not note.read_at %}
+          <form method="post" action="{% url 'community:notification_read' note.pk %}">
+            {% csrf_token %}
+            <button class="button secondary" type="submit">{% if note.url %}Open{% else %}Mark as read{% endif %}</button>
+          </form>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="empty social-empty">
+        <h2>{% if unread_only %}You’re caught up{% else %}No notifications yet{% endif %}</h2>
+        {% if not unread_only %}<p>Replies, messages, and updates from products you follow will appear here.</p>
+        <a class="button" href="{% url 'products:discover' %}">Find products to follow</a>
+        {% else %}<a href="{% url 'community:notifications' %}">Review all activity</a>{% endif %}
+      </div>
+    {% endfor %}
+    {% include 'community/pagination.html' %}
+  </section>
+</div>
+{% endblock %}

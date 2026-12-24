@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}{{ thread.subject }}{% endblock %}
+{% block content %}
+<div class="rail-layout">
+  <aside class="community-inbox-rail">
+    <nav aria-label="Recent conversations">
+      <h2>Recent conversations</h2>
+      {% for item in recent_threads %}
+        <div class="list-row">
+          <div>
+            <a href="{{ item.get_absolute_url }}"{% if item.pk == thread.pk %} aria-current="page"{% endif %}>{{ item.subject }}</a>
+            <p class="meta">{{ item.counterpart.username }}</p>
+          </div>
+        </div>
+      {% endfor %}
+      <a href="{% url 'community:inbox' %}">All conversations</a>
+    </nav>
+  </aside>
+  <div class="stack">
+  <header class="page-heading">
+    <a href="{% url 'community:inbox' %}">Messages</a>
+    <h1><span>{{ thread.subject }}</span>{% include "page_art.html" with art="reply" only %}</h1>
+    <p>Conversation with <a href="{% url 'profile' counterpart.username %}">{{ counterpart.username }}</a></p>
+  </header>
+  {% if page %}
+  <nav class="actions" aria-label="Conversation shortcuts">
+    <a href="#last-entry">Last message on this page</a>
+    {% if can_reply %}<a href="#reply-form">Write a reply</a>{% endif %}
+  </nav>
+  {% endif %}
+  <section class="message-log" aria-label="Message thread">
+    {% include 'community/pagination.html' with label='Message pages' previous='Newer messages' next='Older messages' %}
+    {% for entry in page %}
+      <article class="community-message{% if entry.sender_id == request.user.pk %} from-you{% endif %}" id="message-{{ entry.pk }}">
+        <div{% if forloop.last %} id="last-entry"{% endif %}>
+          <p class="meta">
+            <strong>{% if entry.sender_id == request.user.pk %}You{% else %}{{ entry.sender.username }}{% endif %}</strong>
+            · <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"M j, Y, g:i a" }}</time>
+          </p>
+          {{ entry.body|linebreaks }}
+          {% if entry.sender_id != request.user.pk %}<a href="{% url 'report' 'message' entry.pk %}">Report message</a>{% endif %}
+        </div>
+      </article>
+    {% empty %}
+      <p class="empty">There are no visible messages in this conversation.</p>
+    {% endfor %}
+  </section>
+  {% if can_reply %}
+    <form id="reply-form" method="post" action="{{ thread.get_absolute_url }}" class="panel stack">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button class="button" type="submit">Send reply</button>
+    </form>
+  {% else %}
+    <p class="callout">Replies are unavailable for this conversation.</p>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}
